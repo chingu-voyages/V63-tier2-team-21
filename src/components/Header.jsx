@@ -21,6 +21,12 @@ export default function Header({ appName = "Event Planner" }) {
           <NavLink to="/results" className={linkClass}>
             Results
           </NavLink>
+           <NavLink to="/events" className={linkClass}>
+            Events
+          </NavLink>
+           <NavLink to="/attendees" className={linkClass}>
+            Attendees
+          </NavLink>
         </nav>
       </div>
     </header>
