@@ -85,13 +85,13 @@ export default function Footer({
           ))}
         </div>
 
-        <div className="mt-2 flex flex-col items-start justify-start gap-1 border-t border-gray-200 pt-2.5 text-sm text-gray-600 sm:mt-6 sm:flex-row sm:items-center sm:gap-2 sm:pt-4">
+        <div className="mt-3 flex flex-col items-start justify-between gap-2 border-t border-gray-200 pt-3 text-sm text-gray-600 sm:mt-6 sm:flex-row sm:items-center sm:pt-4">
           <span>Built by Tier 2 Team 21</span>
           <a
             href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-blue-600 underline hover:text-blue-800"
+            className="inline-flex items-center rounded-md border border-blue-600 bg-blue-50 px-3 py-1 font-semibold text-blue-700 transition-colors hover:bg-blue-600 hover:text-white"
           >
             {repoLabel}
           </a>

@@ -1,6 +1,9 @@
 import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Events from "./pages/Events";
+import Attendees from "./pages/Attendees";
+
 
 function App() {
   const appName = "Event Planner";
@@ -12,6 +15,7 @@ function App() {
 
       <main className="flex-1 flex items-center justify-center px-4">
         <Routes>
+          
           <Route
             path="/"
             element={
@@ -20,6 +24,8 @@ function App() {
               </h1>
             }
           />
+          <Route path="/events" element={<Events />} />
+          <Route path="/attendees" element={<Attendees />} />
           <Route
             path="/results"
             element={
