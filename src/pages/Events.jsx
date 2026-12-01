@@ -1,8 +1,17 @@
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
+import {useSearchParams} from 'react-router-dom';
 import {getEvents, saveEvents} from '../utils/storage';
 
 function Events() {
     const [events, setEvents] = useState(() =>getEvents());
+    const [searchParams] = useSearchParams();
+    const selectedEventId = searchParams.get('event');
+    const selectedEvent = useRef(null);
+
+    useEffect(() => {
+      selectedEvent.current?.scrollIntoView({ block: 'center' });
+      selectedEvent.current?.focus({ preventScroll: true });
+    }, [selectedEventId]);
     const addEvent = () => {
       const newEvent = {
       id: Date.now(),
@@ -25,7 +34,12 @@ function Events() {
       </button>
 
       {events.map((event) => (
-        <div key={event.id} className="mt-3 rounded border p-3">
+        <div
+          key={event.id}
+          ref={String(event.id) === selectedEventId ? selectedEvent : null}
+          tabIndex={String(event.id) === selectedEventId ? -1 : undefined}
+          className={`mt-3 rounded border p-3 ${String(event.id) === selectedEventId ? 'border-blue-600 bg-blue-50 outline-2 outline-blue-600' : ''}`}
+        >
           <h2>{event.name}</h2>
           <p>{event.date}</p>
         </div>
