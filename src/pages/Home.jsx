@@ -51,13 +51,11 @@ function SummaryCard({ value, label }) {
 export default function Home() {
   const [savedData, setSavedData] = useState(readSavedData);
   const [search, setSearch] = useState("");
-  const { upcomingEvents, registeredAttendees, checkedInToday } = getHomeSummary(
-    savedData.events,
-    savedData.attendees,
-  );
+  const { upcomingEvents, registeredAttendees, checkedInToday } =
+    getHomeSummary(savedData.events, savedData.attendees);
   const query = search.trim().toLocaleLowerCase();
   const matchingEvents = upcomingEvents.filter((event) =>
-    eventName(event).toLocaleLowerCase().includes(query),
+    eventName(event).toLocaleLowerCase().includes(query)
   );
   const visibleEvents = matchingEvents.slice(0, 3);
   const nextEvent = upcomingEvents[0];
@@ -80,7 +78,10 @@ export default function Home() {
         className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between"
       >
         <div className="max-w-2xl">
-          <h1 id="home-title" className="text-3xl font-bold tracking-tight text-gray-900">
+          <h1
+            id="home-title"
+            className="text-3xl font-bold tracking-tight text-gray-900"
+          >
             Home
           </h1>
           <p className="mt-2 text-lg font-medium text-gray-800">
@@ -91,7 +92,7 @@ export default function Home() {
             track attendance so you can see how each event went.
           </p>
         </div>
-        <Link to="/events" className={`${secondaryLink} shrink-0`}>
+        <Link to="/events/new" className={`${secondaryLink} shrink-0`}>
           Create event
         </Link>
       </section>
@@ -101,7 +102,10 @@ export default function Home() {
         className="mt-6 flex flex-col gap-4 rounded-lg border border-blue-200 bg-blue-50 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
       >
         <div>
-          <h2 id="get-started-title" className="text-lg font-semibold text-gray-900">
+          <h2
+            id="get-started-title"
+            className="text-lg font-semibold text-gray-900"
+          >
             Make your next event easier to manage
           </h2>
           <p className="mt-1 text-base leading-6 text-gray-700">
@@ -121,9 +125,15 @@ export default function Home() {
       </dl>
 
       <div className="mt-6 grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
-        <section aria-labelledby="upcoming-title" className={`${panel} min-w-0 p-5 sm:p-6`}>
+        <section
+          aria-labelledby="upcoming-title"
+          className={`${panel} min-w-0 p-5 sm:p-6`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <h2 id="upcoming-title" className="text-xl font-semibold text-gray-900">
+            <h2
+              id="upcoming-title"
+              className="text-xl font-semibold text-gray-900"
+            >
               Upcoming events
             </h2>
             <Link to="/events" className={textLink}>
@@ -131,7 +141,11 @@ export default function Home() {
             </Link>
           </div>
 
-          <form role="search" onSubmit={(event) => event.preventDefault()} className="mt-3">
+          <form
+            role="search"
+            onSubmit={(event) => event.preventDefault()}
+            className="mt-3"
+          >
             <label htmlFor="home-event-search" className="sr-only">
               Search upcoming events by name
             </label>
@@ -149,17 +163,24 @@ export default function Home() {
 
           <p role="status" className="mt-3 text-sm text-gray-600">
             {query
-              ? `${matchingEvents.length} matching ${matchingEvents.length === 1 ? "event" : "events"}`
+              ? `${matchingEvents.length} matching ${
+                  matchingEvents.length === 1 ? "event" : "events"
+                }`
               : upcomingEvents.length > 3
-                ? `Showing the next 3 of ${upcomingEvents.length} upcoming events`
-                : `${upcomingEvents.length} upcoming ${upcomingEvents.length === 1 ? "event" : "events"}`}
+              ? `Showing the next 3 of ${upcomingEvents.length} upcoming events`
+              : `${upcomingEvents.length} upcoming ${
+                  upcomingEvents.length === 1 ? "event" : "events"
+                }`}
           </p>
 
           <div id="home-event-list">
             {visibleEvents.length > 0 ? (
               <ul className="mt-1 divide-y divide-gray-200">
                 {visibleEvents.map((event) => (
-                  <li key={event.id} className="flex min-w-0 flex-col gap-1 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                  <li
+                    key={event.id}
+                    className="flex min-w-0 flex-col gap-1 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+                  >
                     <div className="min-w-0">
                       <h3 className="break-words text-base font-semibold text-gray-900">
                         {eventName(event)}
@@ -167,11 +188,12 @@ export default function Home() {
                       <p className="mt-1 text-sm leading-6 text-gray-600">
                         <EventDate date={event.date} />
                       </p>
-                      {typeof event.location === "string" && event.location.trim() && (
-                        <p className="mt-1 break-words text-sm text-gray-600">
-                          {event.location}
-                        </p>
-                      )}
+                      {typeof event.location === "string" &&
+                        event.location.trim() && (
+                          <p className="mt-1 break-words text-sm text-gray-600">
+                            {event.location}
+                          </p>
+                        )}
                     </div>
                     <Link
                       to={eventLink(event)}
@@ -211,20 +233,47 @@ export default function Home() {
           </div>
         </section>
 
-        <aside aria-label="Event planning shortcuts" className="grid min-w-0 gap-4">
-          <section aria-labelledby="quick-actions-title" className={`${panel} p-5 sm:p-6`}>
-            <h2 id="quick-actions-title" className="text-xl font-semibold text-gray-900">
+        <aside
+          aria-label="Event planning shortcuts"
+          className="grid min-w-0 gap-4"
+        >
+          <section
+            aria-labelledby="quick-actions-title"
+            className={`${panel} p-5 sm:p-6`}
+          >
+            <h2
+              id="quick-actions-title"
+              className="text-xl font-semibold text-gray-900"
+            >
               Quick actions
             </h2>
             <ul className="mt-3 divide-y divide-gray-100">
-              <li><Link to="/attendees" className={textLink}>Manage attendees</Link></li>
-              <li><Link to="/events" className={textLink}>Manage events</Link></li>
-              <li><Link to="/results" className={textLink}>View event results</Link></li>
+              <li>
+                <Link to="/attendees" className={textLink}>
+                  Manage attendees
+                </Link>
+              </li>
+              <li>
+                <Link to="/events" className={textLink}>
+                  Manage events
+                </Link>
+              </li>
+              <li>
+                <Link to="/results" className={textLink}>
+                  View event results
+                </Link>
+              </li>
             </ul>
           </section>
 
-          <section aria-labelledby="next-event-title" className={`${panel} min-w-0 p-5 sm:p-6`}>
-            <h2 id="next-event-title" className="text-base font-semibold text-gray-900">
+          <section
+            aria-labelledby="next-event-title"
+            className={`${panel} min-w-0 p-5 sm:p-6`}
+          >
+            <h2
+              id="next-event-title"
+              className="text-base font-semibold text-gray-900"
+            >
               Next event
             </h2>
             {nextEvent ? (
@@ -256,7 +305,8 @@ export default function Home() {
           </section>
 
           <p className="px-1 text-sm leading-6 text-gray-500">
-            Your events and guest details are saved in this browser on this device.
+            Your events and guest details are saved in this browser on this
+            device.
           </p>
         </aside>
       </div>

@@ -1,6 +1,7 @@
 const EVENTS_KEY = "events";
 const ATTENDEES_KEY = "attendees";
 const GUEST_KEY = "guestUser";
+
 //FUNCTION TO RETREIVE DATA FROM LOCAL STORAGE
 const getData = (key) => {
   try {
@@ -15,13 +16,13 @@ const getData = (key) => {
   }
 };
 
-//Function to save data to local storage
+// FUNCTION TO SAVE DATA TO LOCAL STORAGE
 const saveData = (key, data) => {
   try {
     localStorage.setItem(key, JSON.stringify(data));
     return true;
   } catch (error) {
-    console.error("Error Saving ${key}:", error);
+    console.error(`Error saving ${key}:`, error);
     return false;
   }
 };
