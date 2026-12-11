@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {useSearchParams} from 'react-router-dom';
 import {getEvents, saveEvents} from '../utils/storage';
+import GeminiTest from "../components/Geminitest";
 
 function Events() {
     const [events, setEvents] = useState(() =>getEvents());
@@ -32,6 +33,7 @@ function Events() {
       >
         Add Event
       </button>
+        <GeminiTest />
 
       {events.map((event) => (
         <div
