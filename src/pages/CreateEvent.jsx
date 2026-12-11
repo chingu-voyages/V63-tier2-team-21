@@ -13,6 +13,9 @@ export default function CreateEvent() {
   const [endTime, setEndTime] = useState("");
   const [venue, setVenue] = useState("");
   const [expectedAttendance, setExpectedAttendance] = useState("");
+  //Tickets and registration links
+   const [ticketPrice, setTicketPrice] = useState("");
+   const [registrationLink, setRegistrationLink] = useState("");
 
   // Error messages and success message
   const [errors, setErrors] = useState({});
@@ -39,6 +42,31 @@ export default function CreateEvent() {
     if (expectedAttendance !== "" && Number(expectedAttendance) < 0) {
       newErrors.expectedAttendance = "Expected attendance cannot be negative.";
     }
+    
+    // Validate ticket price (optional, non-negative number)
+    if (
+      ticketPrice !== "" &&
+      (!Number.isFinite(Number(ticketPrice)) ||
+        Number(ticketPrice) < 0)
+    ) {
+      newErrors.ticketPrice =
+        "Ticket price must be a valid non-negative number.";
+    }
+
+    // Validate registration link (optional HTTP/HTTPS URL)
+    if (registrationLink.trim() !== "") {
+      try {
+        const url = new URL(registrationLink.trim());
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+          newErrors.registrationLink =
+            "Registration link must use HTTP or HTTPS.";
+        }
+      } catch {
+        newErrors.registrationLink =
+          "Please enter a valid registration URL.";
+      }
+    }
 
     return newErrors;
   }
@@ -64,6 +92,9 @@ export default function CreateEvent() {
       endTime,
       location: cleanLocation,
       expectedAttendance: Number(expectedAttendance) || 0,
+       // New optional fields
+      ticketPrice: ticketPrice === "" ? null : Number(ticketPrice),
+      registrationLink: registrationLink.trim(),
     };
 
     saveEvents([...savedEvents, newEvent]);
@@ -77,6 +108,8 @@ export default function CreateEvent() {
     setEndTime("");
     setVenue("");
     setExpectedAttendance("");
+    setTicketPrice("");
+    setRegistrationLink(""); 
   }
 
   function handleSaveDraft() {
@@ -90,6 +123,8 @@ export default function CreateEvent() {
       endTime,
       venue,
       expectedAttendance,
+      ticketPrice: ticketPrice === "" ? null : Number(ticketPrice),
+      registrationLink: registrationLink.trim(),
     };
 
     drafts.push(newDraft);
@@ -152,6 +187,7 @@ export default function CreateEvent() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
           <div>
             <label className="block text-sm font-medium">Event date *</label>
             <input
@@ -246,7 +282,60 @@ export default function CreateEvent() {
         <p className="text-xs text-gray-500">
           All times use the venue&apos;s local time zone.
         </p>
+        {/* Ticket Price and Registration Link */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label
+              htmlFor="ticketPrice"
+              className="block text-sm font-medium"
+            >
+              Ticket Price (Optional)
+            </label>
+            <input
+              id="ticketPrice"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="e.g. 25.00"
+              value={ticketPrice}
+              onChange={(e) => {
+                setTicketPrice(e.target.value);
+                clearError("ticketPrice");
+              }}
+              className="w-full border rounded p-2 mt-1"
+            />
+            {errors.ticketPrice && (
+              <p className="text-red-600 text-xs mt-1">
+                {errors.ticketPrice}
+              </p>
+            )}
+          </div>
 
+          <div>
+            <label
+              htmlFor="registrationLink"
+              className="block text-sm font-medium"
+            >
+              Registration Link (Optional)
+            </label>
+            <input
+              id="registrationLink"
+              type="url"
+              placeholder="https://example.com/register"
+              value={registrationLink}
+              onChange={(e) => {
+                setRegistrationLink(e.target.value);
+                clearError("registrationLink");
+              }}
+              className="w-full border rounded p-2 mt-1"
+            />
+            {errors.registrationLink && (
+              <p className="text-red-600 text-xs mt-1">
+                {errors.registrationLink}
+              </p>
+            )}
+          </div>
+        </div>
         <div className="flex gap-3 pt-2">
           <button
             type="submit"
