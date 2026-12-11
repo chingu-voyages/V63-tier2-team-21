@@ -1,23 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { getAttendees, saveAttendees } from "../utils/storage";
 
 function Attendees() {
+  const navigate = useNavigate();
   const [attendees, setAttendees] = useState(() => getAttendees());
 
-  const addAttendee = () => {
-    const newAttendee = {
-      id: Date.now(),
-      name: "John Doe",
-      email: "john.doe@example.com",
-      checkedIn: false,
-      checkedInAt: null,
-    };
-    const updatedAttendees = [...attendees, newAttendee];
-    setAttendees(updatedAttendees);
-    saveAttendees(updatedAttendees);
-  };
-
-  // 1. Check someone in (prevents duplicate check-ins)
+  // Check someone in (prevents duplicate check-ins)
   const handleCheckIn = (id) => {
     const updatedAttendees = attendees.map((attendee) => {
       if (attendee.id === id && !attendee.checkedIn) {
@@ -34,7 +23,7 @@ function Attendees() {
     saveAttendees(updatedAttendees);
   };
 
-  // 2. Undo check-in (resets status and clears timestamp)
+  // Undo check-in (resets status and clears timestamp)
   const handleUndoCheckIn = (id) => {
     const updatedAttendees = attendees.map((attendee) => {
       if (attendee.id === id) {
@@ -51,7 +40,7 @@ function Attendees() {
     saveAttendees(updatedAttendees);
   };
 
-  // 3. Live count of checked-in attendees
+  // Live count of checked-in attendees
   const checkedInCount = attendees.filter((a) => a.checkedIn).length;
   return (
     <div className="p-6">
@@ -63,7 +52,7 @@ function Attendees() {
       </div>
 
       <button
-        onClick={addAttendee}
+        onClick={() => navigate("/attendees/new")}
         className="mt-4 rounded bg-green-600 px-4 py-2 text-white"
       >
         Add Attendee
