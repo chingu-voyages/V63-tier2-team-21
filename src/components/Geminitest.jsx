@@ -13,7 +13,7 @@ export default function GeminiTest() {
 
     try {
       const result = await fetch(
-        "http://localhost:3001/api/test-gemini",
+        "/.netlify/functions/test-gemini",
         {
           method: "POST",
           headers: {
@@ -23,7 +23,27 @@ export default function GeminiTest() {
         }
       );
 
-      const data = await result.json();
+      const responseText = await result.text();
+
+let data;
+
+try {
+  data = JSON.parse(responseText);
+} catch {
+  throw new Error(
+    responseText || `Server returned an invalid response (${result.status})`
+  );
+}
+
+if (!result.ok) {
+  throw new Error(data.message || "Gemini request failed");
+}
+
+if (!data.success) {
+  throw new Error(data.message || "Gemini request failed");
+}
+
+setResponse(data.message);
 
       if (!result.ok) {
         throw new Error(data.message || "Gemini request failed");
