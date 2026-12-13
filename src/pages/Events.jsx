@@ -157,13 +157,6 @@ function Events() {
           </div>
         );
       })}
-      <button
-        type="button"
-        onClick={() => navigate("/events/new")}
-        className="mt-4 rounded bg-blue-600 px-4 py-2 text-white"
-      >
-        Add Event
-      </button>
       <div className="mt-8">
         <PromoGenerator
           event={currentEvent}
