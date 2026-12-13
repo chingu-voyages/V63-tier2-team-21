@@ -1,12 +1,7 @@
 import GeminiTest from "../components/Geminitest";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import {
-  getEvents,
-  saveEvents,
-  deleteEventWithCascade,
-} from "../utils/storage";
-import { getEvents } from "../utils/storage";
+import { getEvents, deleteEventWithCascade } from "../utils/storage";
 import PromoGenerator from "../components/PromoGenerator";
 
 function Events() {
