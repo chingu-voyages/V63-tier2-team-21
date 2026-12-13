@@ -164,23 +164,6 @@ function Events() {
       >
         Add Event
       </button>
-      <GeminiTest />
-
-      {events.map((event) => (
-        <div
-          key={event.id}
-          ref={String(event.id) === selectedEventId ? selectedEvent : null}
-          tabIndex={String(event.id) === selectedEventId ? -1 : undefined}
-          className={`mt-3 rounded border p-3 ${
-            String(event.id) === selectedEventId
-              ? "border-blue-600 bg-blue-50 outline-2 outline-blue-600"
-              : ""
-          }`}
-        >
-          <h2>{event.name}</h2>
-          <p>{event.date}</p>
-        </div>
-      ))}
       <div className="mt-8">
         <PromoGenerator
           event={currentEvent}
