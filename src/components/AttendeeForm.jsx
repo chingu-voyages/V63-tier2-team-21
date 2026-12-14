@@ -1,32 +1,52 @@
 import { useState } from "react";
 
-export default function AttendeeForm({ activeEvent, onAddAttendee, onCancel }) {
-  const [name, setName] = useState("");
-  const [ageRange, setAgeRange] = useState("");
-  const [city, setCity] = useState("");
+// Form used both to add a new attendee and to edit an existing one
+export default function AttendeeForm({
+  activeEvent,
+  initialAttendee = null,
+  onSubmitAttendee,
+  onAddAttendee,
+  onCancel,
+}) {
+  // Start with existing values when editing, or empty when adding
+  const [name, setName] = useState(initialAttendee?.name || "");
+  const [ageRange, setAgeRange] = useState(initialAttendee?.ageRange || "");
+  const [city, setCity] = useState(initialAttendee?.city || "");
   const [errorMsg, setErrorMsg] = useState("");
 
   const eventLabel = activeEvent?.title || activeEvent?.name || "";
+  const isEditing = Boolean(initialAttendee);
 
   function handleSubmit(e) {
     e.preventDefault();
     setErrorMsg("");
 
+    // Name is required
     const trimmedName = name.trim();
     if (!trimmedName) {
       setErrorMsg("Please enter the attendee's name.");
       return;
     }
 
-    onAddAttendee({
+    const payload = {
       name: trimmedName,
       ageRange,
       city: city.trim(),
-    });
+    };
 
-    setName("");
-    setAgeRange("");
-    setCity("");
+    // Send data back to the parent page (edit handler or add handler)
+    if (onSubmitAttendee) {
+      onSubmitAttendee(payload);
+    } else if (onAddAttendee) {
+      onAddAttendee(payload);
+    }
+
+    // Clear inputs after adding a new attendee
+    if (!isEditing) {
+      setName("");
+      setAgeRange("");
+      setCity("");
+    }
   }
 
   return (
@@ -36,7 +56,7 @@ export default function AttendeeForm({ activeEvent, onAddAttendee, onCancel }) {
     >
       <div className="flex items-baseline justify-between">
         <h2 className="text-xl font-semibold text-neutral-900">
-          Guest details
+          {isEditing ? "Edit guest details" : "Guest details"}
         </h2>
         <span className="text-xs text-gray-500">* Required fields</span>
       </div>
@@ -118,7 +138,7 @@ export default function AttendeeForm({ activeEvent, onAddAttendee, onCancel }) {
           type="submit"
           className="rounded bg-neutral-800 px-4 py-2 text-sm font-medium text-white"
         >
-          Add attendee
+          {isEditing ? "Save changes" : "Add attendee"}
         </button>
         {onCancel && (
           <button
