@@ -88,7 +88,10 @@ export function logoutGuest() {
   } catch (error) {
     console.error(`Error removing ${GUEST_KEY}:`, error);
   }
+
 }
+
+
 
 
 // Update one attendee while keeping their id and eventId
