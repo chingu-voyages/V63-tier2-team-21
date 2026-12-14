@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import AttendeeForm from "../components/AttendeeForm";
 import { getEvents, getAttendees, saveAttendees } from "../utils/storage";
 
+// Generates a unique registration ID like REG-482910
 function generateUniqueRegistrationId(existingAttendees) {
   const existingIds = new Set(existingAttendees.map((a) => a.registrationId));
   let regId;
@@ -20,6 +21,7 @@ export default function AddAttendee() {
   const [attendees, setAttendees] = useState(() => getAttendees());
   const [lastCreatedId, setLastCreatedId] = useState("");
 
+  // Find the active event so new attendees are linked to it
   const events = getEvents();
   const activeEvent =
     events.find((ev) => ev.isActive || ev.active) || events[0] || null;
@@ -47,6 +49,7 @@ export default function AddAttendee() {
     (person) => String(person.eventId) === String(activeEventId)
   );
 
+  // Save the new attendee to state and localStorage
   function handleAddAttendee(formData) {
     const registrationId = generateUniqueRegistrationId(attendees);
 
@@ -86,9 +89,11 @@ export default function AddAttendee() {
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
+          {/* UPDATED: Changed prop name from onAddAttendee to onSubmitAttendee
+              so AttendeeForm can reuse the same submit prop for both adding and editing */}
           <AttendeeForm
             activeEvent={activeEvent}
-            onAddAttendee={handleAddAttendee}
+            onSubmitAttendee={handleAddAttendee}
             onCancel={() => navigate("/attendees")}
           />
         </div>
