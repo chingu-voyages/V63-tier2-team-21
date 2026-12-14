@@ -89,3 +89,42 @@ export function logoutGuest() {
     console.error(`Error removing ${GUEST_KEY}:`, error);
   }
 }
+}
+
+// Update one attendee while keeping their id and eventId
+export const updateAttendee = (attendeeId, eventId, updatedFields) => {
+  const attendees = getAttendees();
+
+  const updatedAttendees = attendees.map((attendee) => {
+    const isSameAttendee = String(attendee.id) === String(attendeeId);
+    const isSameEvent = String(attendee.eventId) === String(eventId);
+
+    if (isSameAttendee && isSameEvent) {
+      return {
+        ...attendee,
+        ...updatedFields,
+      };
+    }
+
+    return attendee;
+  });
+
+  saveAttendees(updatedAttendees);
+  return updatedAttendees;
+};
+
+// Remove one attendee for the active event
+export const removeAttendee = (attendeeId, eventId) => {
+  const attendees = getAttendees();
+
+  const remainingAttendees = attendees.filter((attendee) => {
+    const isTargetAttendee =
+      String(attendee.id) === String(attendeeId) &&
+      String(attendee.eventId) === String(eventId);
+
+    return !isTargetAttendee;
+  });
+
+  saveAttendees(remainingAttendees);
+  return remainingAttendees;
+};
