@@ -31,6 +31,10 @@ const saveData = (key, data) => {
 export const getEvents = () => getData(EVENTS_KEY);
 export const saveEvents = (events) => saveData(EVENTS_KEY, events);
 
+// Draft functions
+export const getEventDrafts = () => getData(DRAFTS_KEY);
+export const saveEventDrafts = (drafts) => saveData(DRAFTS_KEY, drafts);
+
 //Attendee functions
 export const getAttendees = () => getData(ATTENDEES_KEY);
 export const saveAttendees = (attendees) => saveData(ATTENDEES_KEY, attendees);
@@ -48,6 +52,25 @@ export function loginAsGuest() {
   }
   return guest;
 }
+
+// Delete an event and remove attendees linked to that eventId
+export const deleteEventWithCascade = (eventId) => {
+  const remainingEvents = getEvents().filter(
+    (event) => String(event.id) !== String(eventId)
+  );
+  const remainingAttendees = getAttendees().filter(
+    (attendee) => String(attendee.eventId) !== String(eventId)
+  );
+
+  saveEvents(remainingEvents);
+  saveAttendees(remainingAttendees);
+
+  return {
+    events: remainingEvents,
+    attendees: remainingAttendees,
+  };
+};
+
 // Checks if a guest is already saved (for example, if the user refreshes the page)
 export function getGuest() {
   try {

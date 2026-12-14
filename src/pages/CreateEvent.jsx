@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { getEvents, saveEvents } from "../utils/storage";
+import {
+  getEvents,
+  saveEvents,
+  getEventDrafts,
+  saveEventDrafts,
+} from "../utils/storage";
 
 export default function CreateEvent() {
   const navigate = useNavigate();
@@ -14,8 +19,8 @@ export default function CreateEvent() {
   const [venue, setVenue] = useState("");
   const [expectedAttendance, setExpectedAttendance] = useState("");
   //Tickets and registration links
-   const [ticketPrice, setTicketPrice] = useState("");
-   const [registrationLink, setRegistrationLink] = useState("");
+  const [ticketPrice, setTicketPrice] = useState("");
+  const [registrationLink, setRegistrationLink] = useState("");
 
   // Error messages and success message
   const [errors, setErrors] = useState({});
@@ -24,6 +29,20 @@ export default function CreateEvent() {
   function clearError(field) {
     setErrors((prev) => ({ ...prev, [field]: "" }));
   }
+
+  function resetFormFields() {
+    setName("");
+    setDescription("");
+    setDate("");
+    setStartTime("");
+    setEndTime("");
+    setVenue("");
+    setExpectedAttendance("");
+    setTicketPrice("");
+    setRegistrationLink("");
+    setErrors({});
+  }
+
   function checkForm() {
     const newErrors = {};
 
@@ -42,12 +61,11 @@ export default function CreateEvent() {
     if (expectedAttendance !== "" && Number(expectedAttendance) < 0) {
       newErrors.expectedAttendance = "Expected attendance cannot be negative.";
     }
-    
+
     // Validate ticket price (optional, non-negative number)
     if (
       ticketPrice !== "" &&
-      (!Number.isFinite(Number(ticketPrice)) ||
-        Number(ticketPrice) < 0)
+      (!Number.isFinite(Number(ticketPrice)) || Number(ticketPrice) < 0)
     ) {
       newErrors.ticketPrice =
         "Ticket price must be a valid non-negative number.";
@@ -63,8 +81,7 @@ export default function CreateEvent() {
             "Registration link must use HTTP or HTTPS.";
         }
       } catch {
-        newErrors.registrationLink =
-          "Please enter a valid registration URL.";
+        newErrors.registrationLink = "Please enter a valid registration URL.";
       }
     }
 
@@ -92,24 +109,13 @@ export default function CreateEvent() {
       endTime,
       location: cleanLocation,
       expectedAttendance: Number(expectedAttendance) || 0,
-       // New optional fields
+      // New optional fields
       ticketPrice: ticketPrice === "" ? null : Number(ticketPrice),
       registrationLink: registrationLink.trim(),
     };
 
     saveEvents([...savedEvents, newEvent]);
     setMessage("Event created and saved!");
-
-    // Reset form
-    setName("");
-    setDescription("");
-    setDate("");
-    setStartTime("");
-    setEndTime("");
-    setVenue("");
-    setExpectedAttendance("");
-    setTicketPrice("");
-    setRegistrationLink(""); 
   }
 
   function handleSaveDraft() {
@@ -127,10 +133,14 @@ export default function CreateEvent() {
       registrationLink: registrationLink.trim(),
     };
 
-    drafts.push(newDraft);
-    localStorage.setItem("event_drafts", JSON.stringify(drafts));
+    saveEventDrafts([...drafts, newDraft]);
     setMessage("Draft saved!");
   }
+  function handleDiscardDraft() {
+    resetFormFields();
+    setMessage("Draft discarded.");
+  }
+
   return (
     <div className="w-full max-w-3xl my-6 ml-6 sm:ml-16 lg:ml-24 pr-4 sm:pr-6">
       <Link to="/events" className="text-sm underline">
@@ -187,7 +197,6 @@ export default function CreateEvent() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-
           <div>
             <label className="block text-sm font-medium">Event date *</label>
             <input
@@ -285,10 +294,7 @@ export default function CreateEvent() {
         {/* Ticket Price and Registration Link */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label
-              htmlFor="ticketPrice"
-              className="block text-sm font-medium"
-            >
+            <label htmlFor="ticketPrice" className="block text-sm font-medium">
               Ticket Price (Optional)
             </label>
             <input
@@ -305,9 +311,7 @@ export default function CreateEvent() {
               className="w-full border rounded p-2 mt-1"
             />
             {errors.ticketPrice && (
-              <p className="text-red-600 text-xs mt-1">
-                {errors.ticketPrice}
-              </p>
+              <p className="text-red-600 text-xs mt-1">{errors.ticketPrice}</p>
             )}
           </div>
 
@@ -349,6 +353,13 @@ export default function CreateEvent() {
             className="bg-gray-800 text-white px-4 py-2 rounded text-sm"
           >
             Save draft
+          </button>
+          <button
+            type="button"
+            onClick={handleDiscardDraft}
+            className="border border-red-600 text-red-600 px-4 py-2 rounded text-sm hover:bg-red-50"
+          >
+            Discard Draft
           </button>
           <button
             type="button"
