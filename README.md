@@ -2,7 +2,7 @@
 
 An app that tells an organizer whether their event actually worked and helps them promote the next one.
 
-**Live app:** https://event-planner-team-21.netlify.app/
+**Live app:** https://event-planner-v63.netlify.app
 
 Built by Chingu Voyage 63, Tier 2, Team 21.
 
@@ -17,6 +17,7 @@ Built by Chingu Voyage 63, Tier 2, Team 21.
 ## Project Setup
 
 ### Prerequisites
+
 - Node.js (LTS version recommended)
 - npm
 

@@ -3,7 +3,10 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Events from "./pages/Events";
 import Attendees from "./pages/Attendees";
-
+import Home from "./pages/Home";
+import CreateEvent from "./pages/CreateEvent";
+import AddAttendee from "./pages/AddAttendee";
+import Results from "./pages/Results";
 
 function App() {
   const appName = "Event Planner";
@@ -13,26 +16,14 @@ function App() {
     <div className="min-h-screen flex flex-col justify-between bg-gray-100">
       <Header appName={appName} />
 
-      <main className="flex-1 flex items-center justify-center px-4">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         <Routes>
-          
-          <Route
-            path="/"
-            element={
-              <h1 className="text-3xl font-bold text-blue-600 text-center">
-                Welcome to {appName}!
-              </h1>
-            }
-          />
+          <Route path="/" element={<Home />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/events/new" element={<CreateEvent />} />
           <Route path="/attendees" element={<Attendees />} />
-          <Route
-            path="/results"
-            element={
-              <h1 className="text-3xl font-bold text-blue-600 text-center">
-                Results
-              </h1>
-            }
+          <Route path="/attendees/new" element={<AddAttendee />} />
+          <Route path="/results" element={<Results />}
           />
         </Routes>
       </main>
