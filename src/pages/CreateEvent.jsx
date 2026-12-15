@@ -3,8 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   getEvents,
   saveEvents,
-  getEventDrafts,
-  saveEventDrafts,
+  //getEventDrafts,
+  //saveEventDrafts,
 } from "../utils/storage";
 
 export default function CreateEvent() {

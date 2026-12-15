@@ -6,6 +6,7 @@ import Attendees from "./pages/Attendees";
 import Home from "./pages/Home";
 import CreateEvent from "./pages/CreateEvent";
 import AddAttendee from "./pages/AddAttendee";
+import Results from "./pages/Results";
 
 function App() {
   const appName = "Event Planner";
@@ -22,13 +23,7 @@ function App() {
           <Route path="/events/new" element={<CreateEvent />} />
           <Route path="/attendees" element={<Attendees />} />
           <Route path="/attendees/new" element={<AddAttendee />} />
-          <Route
-            path="/results"
-            element={
-              <h1 className="text-3xl font-bold text-blue-600 text-center">
-                Results
-              </h1>
-            }
+          <Route path="/results" element={<Results />}
           />
         </Routes>
       </main>
