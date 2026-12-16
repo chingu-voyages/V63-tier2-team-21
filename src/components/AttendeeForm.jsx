@@ -48,28 +48,33 @@ export default function AttendeeForm({
       setCity("");
     }
   }
+  const inputClass =
+    "mt-1 min-h-11 w-full rounded-lg border border-[#86BCDE] bg-white px-3 py-2 text-sm text-[#0F273F] placeholder:text-[#0F273F]/45 focus:border-[#065E98] focus:ring-2 focus:ring-[#2FA6B0] focus:outline-none";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded border border-gray-300 bg-white p-6"
+      className="rounded-xl border border-[#86BCDE]/60 bg-white p-5 shadow-xs sm:p-6"
     >
-      <div className="flex items-baseline justify-between">
-        <h2 className="text-xl font-semibold text-neutral-900">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-xl font-semibold text-[#0F273F]">
           {isEditing ? "Edit guest details" : "Guest details"}
         </h2>
-        <span className="text-xs text-gray-500">* Required fields</span>
+        <span className="text-xs text-[#0F273F]/65">* Required fields</span>
       </div>
 
       {eventLabel && (
-        <p className="mt-2 text-sm text-gray-600">
+        <p className="mt-2 break-words text-sm text-[#0F273F]/80">
           Event:{" "}
-          <strong className="font-medium text-neutral-900">{eventLabel}</strong>
+          <strong className="font-semibold text-[#065E98]">{eventLabel}</strong>
         </p>
       )}
 
       {errorMsg && (
-        <p role="alert" className="mt-3 text-sm text-red-600">
+        <p
+          role="alert"
+          className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+        >
           {errorMsg}
         </p>
       )}
@@ -77,7 +82,7 @@ export default function AttendeeForm({
       <div className="mt-4">
         <label
           htmlFor="attendeeName"
-          className="block text-sm font-medium text-neutral-900"
+          className="block text-sm font-medium text-[#0F273F]"
         >
           Name *
         </label>
@@ -87,7 +92,7 @@ export default function AttendeeForm({
           placeholder="Enter full name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-gray-400"
+          className={inputClass}
         />
       </div>
 
@@ -95,30 +100,46 @@ export default function AttendeeForm({
         <div>
           <label
             htmlFor="attendeeAgeRange"
-            className="block text-sm font-medium text-neutral-900"
+            className="block text-sm font-medium text-[#0F273F]"
           >
             Age range (optional)
           </label>
-          <select
-            id="attendeeAgeRange"
-            value={ageRange}
-            onChange={(e) => setAgeRange(e.target.value)}
-            className="mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-neutral-900"
-          >
-            <option value="">Select age range</option>
-            <option value="Under 18">Under 18</option>
-            <option value="18-24">18–24</option>
-            <option value="25-34">25–34</option>
-            <option value="35-44">35–44</option>
-            <option value="45-54">45–54</option>
-            <option value="55+">55+</option>
-          </select>
+          <div className="relative mt-1">
+            <select
+              id="attendeeAgeRange"
+              value={ageRange}
+              onChange={(e) => setAgeRange(e.target.value)}
+              className="min-h-11 w-full appearance-none rounded-lg border border-[#86BCDE] bg-white py-2 pr-10 pl-3 text-sm text-[#0F273F] focus:border-[#065E98] focus:ring-2 focus:ring-[#2FA6B0] focus:outline-none"
+            >
+              <option value="">Select age range</option>
+              <option value="Under 18">Under 18</option>
+              <option value="18-24">18–24</option>
+              <option value="25-34">25–34</option>
+              <option value="35-44">35–44</option>
+              <option value="45-54">45–54</option>
+              <option value="55+">55+</option>
+            </select>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#0F273F]/75"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 8l4 4 4-4"
+              />
+            </svg>
+          </div>
         </div>
 
         <div>
           <label
             htmlFor="attendeeCity"
-            className="block text-sm font-medium text-neutral-900"
+            className="block text-sm font-medium text-[#0F273F]"
           >
             City (optional)
           </label>
@@ -128,15 +149,15 @@ export default function AttendeeForm({
             placeholder="Optional"
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-gray-400"
+            className={inputClass}
           />
         </div>
       </div>
 
-      <div className="mt-6 flex items-center gap-4">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
           type="submit"
-          className="rounded bg-neutral-800 px-4 py-2 text-sm font-medium text-white"
+          className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
         >
           {isEditing ? "Save changes" : "Add attendee"}
         </button>
@@ -144,7 +165,7 @@ export default function AttendeeForm({
           <button
             type="button"
             onClick={onCancel}
-            className="text-sm text-gray-600 hover:underline"
+            className="min-h-11 w-full cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-4 py-2.5 text-sm font-medium text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15 sm:w-auto"
           >
             Cancel
           </button>
