@@ -4,7 +4,7 @@ import { getEvents, deleteEventWithCascade } from "../utils/storage";
 import PromoGenerator from "../components/PromoGenerator";
 
 const primaryButton =
-  "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#065E98] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2FA6B0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
+  "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#065E98] px-5 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
 const panel = "rounded-xl border border-[#86BCDE]/60 bg-white shadow-xs";
 
 function Events() {
@@ -76,7 +76,7 @@ function Events() {
             >
               Events
             </h1>
-            <p className="mt-1 text-sm text-[#0F273F]/75 sm:text-base">
+            <p className="mt-1 text-base text-[#0F273F]/75">
               Manage your saved events and draft promotional copy alongside
               them.
             </p>
@@ -88,7 +88,7 @@ function Events() {
             onClick={() => navigate("/events/new")}
             className={`${primaryButton} w-full sm:w-auto`}
           >
-            Add Event
+            Add event
           </button>
         </div>
       </section>
@@ -97,7 +97,7 @@ function Events() {
       {statusMessage && (
         <p
           role="status"
-          className="mt-6 rounded-lg border border-[#2FA6B0] bg-[#2FA6B0]/15 p-3 text-sm font-medium text-[#0F273F]"
+          className="mt-6 rounded-lg border border-[#2FA6B0] bg-[#2FA6B0]/15 p-3 text-base font-medium text-[#0F273F]"
         >
           {statusMessage}
         </p>
@@ -117,7 +117,7 @@ function Events() {
             >
               Saved events
             </h2>
-            <span className="text-sm font-medium tabular-nums text-[#0F273F]/75">
+            <span className="text-base font-medium tabular-nums text-[#0F273F]/75">
               {events.length} {events.length === 1 ? "event" : "events"}
             </span>
           </div>
@@ -127,8 +127,8 @@ function Events() {
               <h3 className="text-base font-semibold text-[#0F273F]">
                 No events yet
               </h3>
-              <p className="mt-1 text-sm text-[#0F273F]/75">
-                Click Add Event above to create your first event.
+              <p className="mt-1 text-base text-[#0F273F]/75">
+                Click Add event above to create your first event.
               </p>
             </div>
           ) : (
@@ -154,10 +154,10 @@ function Events() {
                     {/* [CHANGED] Responsive layout wrapper for event info and Delete Event button */}
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0">
-                        <h3 className="break-words font-semibold text-[#0F273F]">
+                        <h3 className="break-words text-base font-semibold text-[#0F273F]">
                           {event.name}
                         </h3>
-                        <p className="mt-0.5 text-sm text-[#0F273F]/75">
+                        <p className="mt-0.5 text-base text-[#0F273F]/75">
                           {event.date}
                         </p>
                       </div>
@@ -166,16 +166,16 @@ function Events() {
                       <button
                         type="button"
                         onClick={() => handleRequestDelete(event.id)}
-                        className="w-full shrink-0 rounded-lg border border-red-600 bg-white px-3 py-1.5 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:w-auto"
+                        className="w-full shrink-0 rounded-lg border border-red-600 bg-white px-3 py-1.5 text-base font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:w-auto"
                       >
-                        Delete Event
+                        Delete event
                       </button>
                     </div>
 
                     {/* [ADDED] Confirmation prompt with Confirm Delete and Cancel actions */}
                     {isConfirmingDelete && (
                       <div className="mt-3 rounded-lg border border-red-300 bg-red-50 p-3">
-                        <p className="text-sm font-medium text-red-900">
+                        <p className="text-base font-medium text-red-900">
                           Are you sure you want to permanently delete &ldquo;
                           {event.name}
                           &rdquo;? This will also remove its associated attendee
@@ -186,15 +186,15 @@ function Events() {
                           <button
                             type="button"
                             onClick={() => handleConfirmDelete(event.id)}
-                            className="rounded-lg bg-red-600 px-3 py-1.5 text-sm text-white transition-colors hover:bg-red-700"
+                            className="rounded-lg bg-red-600 px-3 py-1.5 text-base text-white transition-colors hover:bg-red-700"
                           >
-                            Confirm Delete
+                            Confirm delete
                           </button>
                           {/* [ADDED] Closes confirmation without changing any data */}
                           <button
                             type="button"
                             onClick={handleCancelDelete}
-                            className="rounded-lg border border-[#86BCDE] bg-white px-3 py-1.5 text-sm text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15"
+                            className="rounded-lg border border-[#86BCDE] bg-white px-3 py-1.5 text-base text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15"
                           >
                             Cancel
                           </button>

@@ -49,7 +49,7 @@ export default function AttendeeForm({
     }
   }
   const inputClass =
-    "mt-1 min-h-11 w-full rounded-lg border border-[#86BCDE] bg-white px-3 py-2 text-sm text-[#0F273F] placeholder:text-[#0F273F]/45 focus:border-[#065E98] focus:ring-2 focus:ring-[#2FA6B0] focus:outline-none";
+    "mt-1 min-h-11 w-full rounded-lg border border-[#86BCDE] bg-white px-3 py-2 text-base text-[#0F273F] placeholder:text-[#0F273F]/45 focus:border-[#065E98] focus:ring-2 focus:ring-[#2FA6B0] focus:outline-none";
 
   return (
     <form
@@ -64,7 +64,7 @@ export default function AttendeeForm({
       </div>
 
       {eventLabel && (
-        <p className="mt-2 break-words text-sm text-[#0F273F]/80">
+        <p className="mt-2 break-words text-base text-[#0F273F]/80">
           Event:{" "}
           <strong className="font-semibold text-[#065E98]">{eventLabel}</strong>
         </p>
@@ -73,7 +73,7 @@ export default function AttendeeForm({
       {errorMsg && (
         <p
           role="alert"
-          className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+          className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-base text-red-800"
         >
           {errorMsg}
         </p>
@@ -82,7 +82,7 @@ export default function AttendeeForm({
       <div className="mt-4">
         <label
           htmlFor="attendeeName"
-          className="block text-sm font-medium text-[#0F273F]"
+          className="block text-base font-medium text-[#0F273F]"
         >
           Name *
         </label>
@@ -100,7 +100,7 @@ export default function AttendeeForm({
         <div>
           <label
             htmlFor="attendeeAgeRange"
-            className="block text-sm font-medium text-[#0F273F]"
+            className="block text-base font-medium text-[#0F273F]"
           >
             Age range (optional)
           </label>
@@ -139,14 +139,14 @@ export default function AttendeeForm({
         <div>
           <label
             htmlFor="attendeeCity"
-            className="block text-sm font-medium text-[#0F273F]"
+            className="block text-base font-medium text-[#0F273F]"
           >
             City (optional)
           </label>
           <input
             id="attendeeCity"
             type="text"
-            placeholder="Optional"
+            placeholder="Enter city"
             value={city}
             onChange={(e) => setCity(e.target.value)}
             className={inputClass}
@@ -157,7 +157,7 @@ export default function AttendeeForm({
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
           type="submit"
-          className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
+          className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
         >
           {isEditing ? "Save changes" : "Add attendee"}
         </button>
@@ -165,7 +165,7 @@ export default function AttendeeForm({
           <button
             type="button"
             onClick={onCancel}
-            className="min-h-11 w-full cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-4 py-2.5 text-sm font-medium text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15 sm:w-auto"
+            className="min-h-11 w-full cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-4 py-2.5 text-base font-medium text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15 sm:w-auto"
           >
             Cancel
           </button>

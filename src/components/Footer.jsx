@@ -33,7 +33,7 @@ const TEAM_MEMBERS = [
 
 export default function Footer({
   repoUrl = "https://github.com/chingu-voyages/V63-tier2-team-21",
-  repoLabel = "GitHub Repository",
+  repoLabel = "GitHub repository",
   members = TEAM_MEMBERS,
 }) {
   return (
@@ -41,10 +41,10 @@ export default function Footer({
       <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-base font-bold text-[#0F273F] sm:text-xl">
+            <h2 className="text-lg font-bold text-[#0F273F] sm:text-xl">
               About the Team
             </h2>
-            <p className="mt-0.5 text-xs text-[#0F273F]/75 sm:text-sm">
+            <p className="mt-0.5 text-base text-[#0F273F]/75">
               Built by Tier 2 Team 21 for Chingu.
             </p>
           </div>
@@ -66,7 +66,7 @@ export default function Footer({
           </a>
         </div>
 
-        <div className="mt-3 text-sm text-[#0F273F]/85 sm:mt-4 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-4">
+        <div className="mt-3 text-base text-[#0F273F]/85 sm:mt-4 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-4">
           {members.map((member) => (
             <div
               key={member.name}
@@ -75,14 +75,14 @@ export default function Footer({
               <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 sm:block">
                 <p className="font-semibold text-[#0F273F]">{member.name}</p>
                 {member.role && (
-                  <p className="text-xs text-[#0F273F]/70 sm:text-sm">
+                  <p className="text-base text-[#0F273F]/70">
                     {member.role.trim()}
                   </p>
                 )}
               </div>
 
               {(member.github || member.linkedin) && (
-                <div className="flex shrink-0 gap-2.5 text-xs font-medium sm:gap-3 sm:pt-0.5 sm:text-sm">
+                <div className="flex shrink-0 gap-2.5 text-base font-medium sm:gap-3 sm:pt-0.5">
                   {member.github && (
                     <a
                       href={member.github}
@@ -109,7 +109,7 @@ export default function Footer({
           ))}
         </div>
 
-        <div className="mt-3 flex flex-col items-start justify-between gap-2 border-t border-gray-200 pt-3 text-sm text-gray-600 sm:mt-6 sm:flex-row sm:items-center sm:pt-4">
+        <div className="mt-3 flex flex-col items-start justify-between gap-2 border-t border-[#86BCDE]/40 pt-3 text-sm text-[#0F273F]/70 sm:mt-6 sm:flex-row sm:items-center sm:pt-4">
           <span>Built by Tier 2 Team 21</span>
           <span>EventFlow</span>
         </div>

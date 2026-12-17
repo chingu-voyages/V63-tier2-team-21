@@ -137,15 +137,15 @@ export default function CreateEvent() {
   }
 
   const inputClass =
-    "mt-1 min-h-11 w-full rounded-lg border border-[#86BCDE] bg-white px-3 py-2 text-sm text-[#0F273F] placeholder:text-[#0F273F]/45 focus:border-[#065E98] focus:ring-2 focus:ring-[#2FA6B0] focus:outline-none";
-  const labelClass = "block text-sm font-medium text-[#0F273F]";
-  const errorClass = "mt-1 text-xs font-medium text-red-600";
+    "mt-1 min-h-11 w-full rounded-lg border border-[#86BCDE] bg-white px-3 py-2 text-base text-[#0F273F] placeholder:text-[#0F273F]/45 focus:border-[#065E98] focus:ring-2 focus:ring-[#2FA6B0] focus:outline-none";
+  const labelClass = "block text-base font-medium text-[#0F273F]";
+  const errorClass = "mt-1 text-sm font-medium text-red-600";
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
       <Link
         to="/events"
-        className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
+        className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#065E98] px-4 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
       >
         ← Back to Events
       </Link>
@@ -153,14 +153,14 @@ export default function CreateEvent() {
       <h1 className="mt-2 text-2xl font-bold text-[#0F273F] sm:text-3xl">
         Create event
       </h1>
-      <p className="mt-1 mb-5 text-sm text-[#0F273F]/80">
+      <p className="mt-1 mb-5 text-base text-[#0F273F]/80">
         Add the details guests need to register and attend.
       </p>
 
       {message && (
         <p
           role="status"
-          className="mb-4 rounded-lg border border-[#2FA6B0] bg-[#2FA6B0]/15 px-3.5 py-2.5 text-sm font-medium text-[#0F273F]"
+          className="mb-4 rounded-lg border border-[#2FA6B0] bg-[#2FA6B0]/15 px-3.5 py-2.5 text-base font-medium text-[#0F273F]"
         >
           {message}
         </p>
@@ -307,7 +307,7 @@ export default function CreateEvent() {
           </div>
         </div>
 
-        <p className="text-xs text-[#0F273F]/65">
+        <p className="text-sm text-[#0F273F]/65">
           All times use the venue&apos;s local time zone.
         </p>
         {/* Ticket Price and Registration Link */}
@@ -357,28 +357,28 @@ export default function CreateEvent() {
         <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
           <button
             type="submit"
-            className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F273F] sm:w-auto"
+            className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
           >
             Create event
           </button>
           <button
             type="button"
             onClick={handleSaveDraft}
-            className="min-h-11 w-full cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15 sm:w-auto"
+            className="min-h-11 w-full cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-4 py-2.5 text-base font-semibold text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15 sm:w-auto"
           >
             Save draft
           </button>
           <button
             type="button"
             onClick={handleDiscardDraft}
-            className="min-h-11 w-full cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15 sm:w-auto"
+            className="min-h-11 w-full cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-4 py-2.5 text-base font-semibold text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15 sm:w-auto"
           >
-            Discard Draft
+            Discard draft
           </button>
           <button
             type="button"
             onClick={() => navigate("/events")}
-            className="min-h-11 w-full cursor-pointer px-3 py-2 text-sm font-medium text-[#065E98] underline-offset-4 hover:text-[#0F273F] hover:underline sm:w-auto"
+            className="min-h-11 w-full cursor-pointer px-3 py-2 text-base font-medium text-[#065E98] underline-offset-4 hover:text-[#0F273F] hover:underline sm:w-auto"
           >
             Cancel
           </button>

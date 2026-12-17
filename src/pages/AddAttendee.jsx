@@ -33,15 +33,15 @@ export default function AddAttendee() {
           <h1 className="text-2xl font-bold text-[#0F273F] sm:text-3xl">
             Add attendee
           </h1>
-          <p className="mt-2 text-sm text-[#0F273F]/80">
+          <p className="mt-2 text-base text-[#0F273F]/80">
             No event exists yet. You need to create an event before adding
             attendees.
           </p>
           <Link
             to="/events/new"
-            className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-[#065E98] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
+            className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-[#065E98] px-4 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
           >
-            Create an Event
+            Create an event
           </Link>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default function AddAttendee() {
     <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <Link
         to="/attendees"
-        className="inline-flex items-center text-sm font-medium text-[#065E98] transition-colors hover:text-[#0F273F] hover:underline"
+        className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#065E98] px-4 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
       >
         ← Back to Attendees
       </Link>
@@ -86,14 +86,14 @@ export default function AddAttendee() {
       <h1 className="mt-2 text-2xl font-bold text-[#0F273F] sm:text-3xl">
         Add attendee
       </h1>
-      <p className="mt-1 text-sm text-[#0F273F]/80">
+      <p className="mt-1 text-base text-[#0F273F]/80">
         Register an attendee for the active event.
       </p>
 
       {lastCreatedId && (
         <p
           role="status"
-          className="mt-4 rounded-lg border border-[#2FA6B0] bg-[#2FA6B0]/15 px-3.5 py-2.5 text-sm font-medium text-[#0F273F]"
+          className="mt-4 rounded-lg border border-[#2FA6B0] bg-[#2FA6B0]/15 px-3.5 py-2.5 text-base font-medium text-[#0F273F]"
         >
           Attendee added! Registration ID: <strong>{lastCreatedId}</strong>
         </p>
@@ -116,12 +116,12 @@ export default function AddAttendee() {
               {activeEvent.title || activeEvent.name}
             </h2>
             {activeEvent.date && (
-              <p className="mt-2 text-sm text-[#0F273F]/80">
+              <p className="mt-2 text-base text-[#0F273F]/80">
                 {activeEvent.date}
               </p>
             )}
             {activeEvent.location && (
-              <p className="mt-1 break-words text-sm text-[#0F273F]/80">
+              <p className="mt-1 break-words text-base text-[#0F273F]/80">
                 {activeEvent.location}
               </p>
             )}
@@ -134,10 +134,10 @@ export default function AddAttendee() {
             <h2 className="text-base font-semibold text-[#0F273F]">
               Registration notes
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-[#0F273F]/80">
+            <ul className="mt-3 space-y-2 text-base text-[#0F273F]/80">
               <li>Name is required; age range and city are optional.</li>
               <li>A unique ticket ID is assigned when you add the attendee.</li>
-              <li>New attendees start as &ldquo;Not checked in&rdquo;.</li>
+              <li>New attendees start as &ldquo;Waiting&rdquo;.</li>
             </ul>
           </div>
         </aside>
