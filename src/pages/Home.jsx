@@ -4,31 +4,31 @@ import { getAttendees, getEvents } from "../utils/storage";
 import { getHomeSummary, parseEventDate } from "../utils/home";
 
 const primaryLink =
-  "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#065E98] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2FA6B0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
+  "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#065E98] px-5 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
 const secondaryLink =
-  "inline-flex min-h-11 items-center justify-center rounded-lg border border-[#065E98] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F273F] transition-colors hover:bg-[#065E98] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
+  "inline-flex min-h-11 items-center justify-center rounded-lg border border-[#065E98] bg-white px-5 py-2.5 text-base font-semibold text-[#0F273F] transition-colors hover:bg-[#065E98] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
 const textLink =
-  "inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-[#065E98] decoration-[#2FA6B0] underline-offset-4 hover:text-[#0F273F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
+  "inline-flex min-h-11 items-center rounded-sm text-base font-semibold text-[#065E98] decoration-[#2FA6B0] underline-offset-4 hover:text-[#0F273F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
 const panel = "rounded-xl border border-[#86BCDE]/60 bg-white shadow-xs";
 // [ADDED] 3-step overview data in coastal-blue palette
 const HOW_IT_WORKS_STEPS = [
   {
     step: "1",
-    title: "Create Your Event",
+    title: "Create your event",
     description:
       "Set up your event details, date, and location in seconds so everything lives in one organized spot.",
     cardClass: "border-[#86BCDE]/70 bg-[#86BCDE]/15",
   },
   {
     step: "2",
-    title: "Organize Your Guests",
+    title: "Organize your guests",
     description:
       "Add attendees, assign registration IDs, and keep your guest list clear and easy to manage.",
     cardClass: "border-[#2FA6B0]/50 bg-[#2FA6B0]/15",
   },
   {
     step: "3",
-    title: "Track Check-Ins & Results",
+    title: "Track check-ins & results",
     description:
       "Check guests in smoothly on the day and review attendance and event outcomes afterward.",
     cardClass: "border-[#065E98]/30 bg-[#065E98]/10",
@@ -64,7 +64,7 @@ function EventDate({ date }) {
 function SummaryCard({ value, label }) {
   return (
     <div className={`${panel} flex flex-col px-6 py-5`}>
-      <dt className="mt-2 text-sm text-[#0F273F]/75">{label}</dt>
+      <dt className="mt-2 text-base text-[#0F273F]/75">{label}</dt>
       <dd className="order-first text-3xl font-semibold tabular-nums text-[#0F273F]">
         {value.toLocaleString()}
       </dd>
@@ -202,7 +202,7 @@ export default function Home() {
                 to="/events"
                 className={`${secondaryLink} w-full sm:w-auto`}
               >
-                Continue as guest
+                Browse events
               </Link>
             </div>
           </div>
@@ -240,7 +240,7 @@ export default function Home() {
                   {item.step}
                 </span>
               </div>
-              <p className="mt-2.5 text-sm leading-6 text-[#0F273F]/80">
+              <p className="mt-2.5 text-base leading-6 text-[#0F273F]/80">
                 {item.description}
               </p>
             </div>
@@ -291,7 +291,7 @@ export default function Home() {
             />
           </form>
 
-          <p role="status" className="mt-3 text-sm text-[#0F273F]/75">
+          <p role="status" className="mt-3 text-base text-[#0F273F]/75">
             {query
               ? `${matchingEvents.length} matching ${
                   matchingEvents.length === 1 ? "event" : "events"
@@ -316,12 +316,12 @@ export default function Home() {
                       <h3 className="break-words text-base font-semibold text-[#0F273F]">
                         {eventName(event)}
                       </h3>
-                      <p className="mt-1 text-sm leading-6 text-[#0F273F]/75">
+                      <p className="mt-1 text-base leading-6 text-[#0F273F]/75">
                         <EventDate date={event.date} />
                       </p>
                       {typeof event.location === "string" &&
                         event.location.trim() && (
-                          <p className="mt-1 break-words text-sm text-[#0F273F]/75">
+                          <p className="mt-1 break-words text-base text-[#0F273F]/75">
                             {event.location}
                           </p>
                         )}
@@ -413,7 +413,7 @@ export default function Home() {
                 <h3 className="mt-3 break-words text-lg font-semibold text-[#0F273F]">
                   {eventName(nextEvent)}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-[#0F273F]/75">
+                <p className="mt-2 text-base leading-6 text-[#0F273F]/75">
                   <EventDate date={nextEvent.date} />
                 </p>
                 <p className="mt-3 text-base leading-6 text-[#0F273F]/80">
@@ -436,7 +436,7 @@ export default function Home() {
             )}
           </section>
 
-          <p className="px-1 text-sm leading-6 text-[#0F273F]/70">
+          <p className="px-1 text-base leading-6 text-[#0F273F]/70">
             Your events and guest details are saved in this browser on this
             device.
           </p>

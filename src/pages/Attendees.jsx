@@ -31,15 +31,15 @@ function Attendees() {
           <h1 className="text-2xl font-bold text-[#0F273F] sm:text-3xl">
             Attendees
           </h1>
-          <p className="mt-2 text-sm text-[#0F273F]/80">
+          <p className="mt-2 text-base text-[#0F273F]/80">
             No event exists yet. You need to create an event before adding
             attendees.
           </p>
           <Link
             to="/events/new"
-            className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-[#065E98] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F273F] sm:w-auto"
+            className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-[#065E98] px-4 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
           >
-            Create an Event
+            Create an event
           </Link>
         </div>
       </section>
@@ -103,17 +103,16 @@ function Attendees() {
             <h1 className="text-2xl font-bold text-[#0F273F] sm:text-3xl">
               Attendees
             </h1>
-            <p className="mt-1 text-sm text-[#0F273F]/75">
+            <p className="mt-1 text-base text-[#0F273F]/75">
               Checked In: {checkedInCount} / {eventAttendees.length}
             </p>
           </div>
-
           <button
             type="button"
             onClick={() => navigate("/attendees/new")}
-            className="w-full rounded-lg bg-[#065E98] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
+            className="w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
           >
-            Add Attendee
+            Add attendee
           </button>
         </div>
       </div>
@@ -137,7 +136,7 @@ function Attendees() {
           <h2 className="text-lg font-semibold text-[#0F273F]">
             No attendees registered yet
           </h2>
-          <p className="mt-1 text-sm text-[#0F273F]/75">
+          <p className="mt-1 text-base text-[#0F273F]/75">
             Add your first guest to start tracking registrations and check-ins.
           </p>
         </div>
@@ -167,22 +166,22 @@ function Attendees() {
                 </span>
               </div>
               {attendee.registrationId && (
-                <p className="mt-0.5 break-all text-xs text-[#0F273F]/65">
+                <p className="mt-0.5 break-all text-sm text-[#0F273F]/65">
                   ID: {attendee.registrationId}
                 </p>
               )}
               {attendee.ageRange && (
-                <p className="mt-0.5 text-sm text-[#0F273F]/80">
+                <p className="mt-0.5 text-base text-[#0F273F]/80">
                   Age: {attendee.ageRange}
                 </p>
               )}
               {attendee.city && (
-                <p className="text-sm text-[#0F273F]/80">
+                <p className="text-base text-[#0F273F]/80">
                   City: {attendee.city}
                 </p>
               )}
               {attendee.checkedIn && (
-                <p className="mt-1 text-sm font-medium text-emerald-700">
+                <p className="mt-1 text-base font-medium text-[#065E98]">
                   Checked In • {attendee.checkedInAt}
                 </p>
               )}
@@ -192,17 +191,16 @@ function Attendees() {
                 <button
                   type="button"
                   onClick={() => handleCheckIn(attendee.id)}
-                  className="rounded-lg bg-[#065E98] px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#2FA6B0]"
+                  className="cursor-pointer rounded-lg bg-[#065E98] px-3 py-1.5 text-base font-medium text-white transition-colors hover:bg-[#2FA6B0]"
                 >
-                  Check In
+                  Check in
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => handleUndoCheckIn(attendee.id)}
-                  className="rounded-lg border border-[#86BCDE] bg-white px-3 py-1.5 text-sm font-medium text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15"
+                  className="cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-3 py-1.5 text-base font-medium text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15"
                 >
-                  {" "}
                   Undo
                 </button>
               )}
@@ -210,7 +208,7 @@ function Attendees() {
               <button
                 type="button"
                 onClick={() => setEditingAttendee(attendee)}
-                className="rounded-lg border border-[#86BCDE] bg-white px-3 py-1.5 text-sm font-medium text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15"
+                className="cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-3 py-1.5 text-base font-medium text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15"
               >
                 Edit
               </button>
@@ -218,7 +216,7 @@ function Attendees() {
               <button
                 type="button"
                 onClick={() => handleRemove(attendee)}
-                className="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-red-700"
+                className="cursor-pointer rounded-lg bg-red-600 px-3 py-1.5 text-base font-medium text-white transition-colors hover:bg-red-700"
               >
                 Remove
               </button>

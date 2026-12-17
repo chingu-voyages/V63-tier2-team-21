@@ -8,7 +8,7 @@ export default function Header({ appName = "EventFlow" }) {
   const [guest, setGuest] = useState(() => getGuest());
   const navigate = useNavigate();
   const linkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors sm:text-base ${
+    `text-base font-medium transition-colors sm:text-base ${
       isActive
         ? "font-bold text-[#065E98] underline decoration-[#2FA6B0] decoration-2 underline-offset-4"
         : "text-[#0F273F]/80 hover:text-[#065E98]"
@@ -70,7 +70,7 @@ export default function Header({ appName = "EventFlow" }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="text-sm font-medium text-gray-600 hover:text-red-600"
+                className="cursor-pointer text-base font-medium text-[#0F273F]/75 transition-colors hover:text-red-600"
               >
                 Exit
               </button>
@@ -79,9 +79,9 @@ export default function Header({ appName = "EventFlow" }) {
             <button
               type="button"
               onClick={handleGuestLogin}
-              className="rounded-lg bg-[#065E98] px-3.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#2FA6B0]"
+              className="cursor-pointer rounded-lg bg-[#065E98] px-3.5 py-1.5 text-base font-medium text-white transition-colors hover:bg-[#2FA6B0]"
             >
-              Continue as Guest
+              Continue as guest
             </button>
           )}
         </nav>
