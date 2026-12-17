@@ -158,7 +158,7 @@ export default function PromoGenerator({ event, onGenerateCopy }) {
         <button
           type="submit"
           disabled={loading || !event || missing.length > 0}
-          className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:opacity-100 sm:w-auto"
         >
           {loading ? "Generating..." : "Generate"}
         </button>
