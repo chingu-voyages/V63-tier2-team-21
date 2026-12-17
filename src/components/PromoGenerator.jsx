@@ -24,7 +24,12 @@ export default function PromoGenerator({ event, onGenerateCopy }) {
     e.preventDefault();
     setError("");
 
-    if (!event || missing.length > 0) {
+    if (!event) {
+      setError("Please select or create an event first.");
+      return;
+    }
+
+    if (missing.length > 0) {
       setError(
         `Please add missing event details first: ${missing.join(", ")}.`
       );
@@ -44,81 +49,123 @@ export default function PromoGenerator({ event, onGenerateCopy }) {
       setLoading(false);
     }
   }
+  const inputClass =
+    "mt-1 min-h-11 w-full rounded-lg border border-[#86BCDE] bg-white px-3 py-2 text-sm text-[#0F273F] placeholder:text-[#0F273F]/50 focus:border-[#065E98] focus:ring-2 focus:ring-[#2FA6B0] focus:outline-none";
 
   return (
-    <div className="mx-auto max-w-2xl rounded border p-4">
-      <h2 className="text-lg font-bold">Promo Copy Generator</h2>
+    <div className="mx-auto w-full max-w-2xl rounded-xl border border-[#86BCDE]/60 bg-white p-4 shadow-xs sm:p-6">
+      <h2 className="text-lg font-bold text-[#0F273F] sm:text-xl">
+        Promo Copy Generator
+      </h2>
 
       {missing.length > 0 && (
-        <p className="mt-2 rounded bg-yellow-100 p-2 text-sm">
+        <p
+          role="status"
+          className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-[#0F273F]"
+        >
           Missing event info: {missing.join(", ")}. Please fill those in first.
         </p>
       )}
 
       {error && (
-        <p className="mt-2 rounded bg-red-100 p-2 text-sm text-red-800">
+        <p
+          role="alert"
+          className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+        >
           {error}
         </p>
       )}
 
-      <form onSubmit={handleGenerate} className="mt-4 space-y-3">
-        <div>
-          <label className="block text-sm font-medium">Target audience</label>
-          <input
-            type="text"
-            value={audience}
-            onChange={(e) => setAudience(e.target.value)}
-            className="mt-1 w-full rounded border p-2 text-sm"
-          />
-        </div>
+      <form onSubmit={handleGenerate} className="mt-4 space-y-3.5">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="promo-audience"
+              className="block text-sm font-medium text-[#0F273F]"
+            >
+              Target audience
+            </label>
+            <input
+              id="promo-audience"
+              type="text"
+              value={audience}
+              onChange={(e) => setAudience(e.target.value)}
+              className={inputClass}
+            />
+          </div>
 
-        <div>
-          <label className="block text-sm font-medium">Purpose</label>
-          <input
-            type="text"
-            value={purpose}
-            onChange={(e) => setPurpose(e.target.value)}
-            className="mt-1 w-full rounded border p-2 text-sm"
-          />
-        </div>
+          <div>
+            <label
+              htmlFor="promo-purpose"
+              className="block text-sm font-medium text-[#0F273F]"
+            >
+              Purpose
+            </label>
+            <input
+              id="promo-purpose"
+              type="text"
+              value={purpose}
+              onChange={(e) => setPurpose(e.target.value)}
+              className={inputClass}
+            />
+          </div>
 
-        <div>
-          <label className="block text-sm font-medium">Tone</label>
-          <input
-            type="text"
-            value={tone}
-            onChange={(e) => setTone(e.target.value)}
-            className="mt-1 w-full rounded border p-2 text-sm"
-          />
-        </div>
+          <div>
+            <label
+              htmlFor="promo-tone"
+              className="block text-sm font-medium text-[#0F273F]"
+            >
+              Tone
+            </label>
+            <input
+              id="promo-tone"
+              type="text"
+              value={tone}
+              onChange={(e) => setTone(e.target.value)}
+              className={inputClass}
+            />
+          </div>
 
-        <div>
-          <label className="block text-sm font-medium">Call to action</label>
-          <input
-            type="text"
-            value={cta}
-            onChange={(e) => setCta(e.target.value)}
-            className="mt-1 w-full rounded border p-2 text-sm"
-          />
+          <div>
+            <label
+              htmlFor="promo-cta"
+              className="block text-sm font-medium text-[#0F273F]"
+            >
+              Call to action
+            </label>
+            <input
+              id="promo-cta"
+              type="text"
+              value={cta}
+              onChange={(e) => setCta(e.target.value)}
+              className={inputClass}
+            />
+          </div>
         </div>
 
         <button
           type="submit"
           disabled={loading || !event || missing.length > 0}
-          className="w-full rounded bg-blue-600 px-4 py-2 text-sm text-white disabled:opacity-50 sm:w-auto"
+          className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0F273F] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           {loading ? "Generating..." : "Generate"}
         </button>
       </form>
 
-      <div className="mt-4">
-        <label className="block text-sm font-medium">Editable promo text</label>
+      <div className="mt-5">
+        <label
+          htmlFor="promo-draft"
+          className="block text-sm font-medium text-[#0F273F]"
+        >
+          Editable promo text
+        </label>
         <textarea
+          id="promo-draft"
           rows={5}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Your generated text will appear here..."
-          className="mt-1 w-full rounded border p-2 text-sm"
+          className={`${inputClass} min-h-28`}
         />
       </div>
     </div>
