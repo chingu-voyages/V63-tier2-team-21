@@ -63,7 +63,7 @@ function Events() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      {/* [ADDED] Top header card with pill badge, title, and Add Event button */}
+      {/* Top header card with pill badge, title, and Add Event button */}
       <section aria-labelledby="events-title" className={`${panel} p-5 sm:p-6`}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -82,7 +82,6 @@ function Events() {
             </p>
           </div>
 
-          {/* [CHANGED] Applied primaryButton class with consistent sizing and focus ring */}
           <button
             type="button"
             onClick={() => navigate("/events/new")}
@@ -93,7 +92,7 @@ function Events() {
         </div>
       </section>
 
-      {/* [CHANGED] Added role="status" and aligned spacing with main sections */}
+      {/* Added role="status" and aligned spacing with main sections */}
       {statusMessage && (
         <p
           role="status"
@@ -103,9 +102,9 @@ function Events() {
         </p>
       )}
 
-      {/* [ADDED] Side-by-side split layout on desktop: events list on left, PromoGenerator on right */}
+      {/* Side-by-side split layout on desktop: events list on left, PromoGenerator on right */}
       <div className="mt-6 grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        {/* [ADDED] Wrapped event list in a matching coastal-blue card section */}
+        {/* Wrapped event list in a matching coastal-blue card section */}
         <section
           aria-labelledby="saved-events-title"
           className={`${panel} min-w-0 p-5 sm:p-6`}
@@ -134,7 +133,7 @@ function Events() {
           ) : (
             <div className="mt-4 space-y-3">
               {events.map((event) => {
-                // [ADDED] Checks whether this event is currently awaiting delete confirmation
+                //Checks whether this event is currently awaiting delete confirmation
                 const isConfirmingDelete =
                   String(pendingDeleteId) === String(event.id);
                 const isSelected = String(event.id) === selectedEventId;
@@ -144,14 +143,13 @@ function Events() {
                     key={event.id}
                     ref={isSelected ? selectedEvent : null}
                     tabIndex={isSelected ? -1 : undefined}
-                    // [CHANGED] Added hover highlight and smooth transition matching Home.jsx rows
                     className={`rounded-xl border p-4 transition-colors ${
                       isSelected
                         ? "border-[#2FA6B0] bg-[#86BCDE]/20 outline-2 outline-[#2FA6B0]"
                         : "border-[#86BCDE]/60 bg-white hover:bg-[#86BCDE]/15"
                     }`}
                   >
-                    {/* [CHANGED] Responsive layout wrapper for event info and Delete Event button */}
+                    {/* Responsive layout wrapper for event info and Delete Event button */}
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0">
                         <h3 className="break-words text-base font-semibold text-[#0F273F]">
@@ -162,7 +160,7 @@ function Events() {
                         </p>
                       </div>
 
-                      {/* [ADDED] Triggers confirmation before deleting a saved event */}
+                      {/* Triggers confirmation before deleting a saved event */}
                       <button
                         type="button"
                         onClick={() => handleRequestDelete(event.id)}
@@ -172,7 +170,7 @@ function Events() {
                       </button>
                     </div>
 
-                    {/* [ADDED] Confirmation prompt with Confirm Delete and Cancel actions */}
+                    {/* Confirmation prompt with Confirm Delete and Cancel actions */}
                     {isConfirmingDelete && (
                       <div className="mt-3 rounded-lg border border-red-300 bg-red-50 p-3">
                         <p className="text-base font-medium text-red-900">
@@ -182,7 +180,7 @@ function Events() {
                           and check-in records.
                         </p>
                         <div className="mt-2 flex flex-wrap gap-2">
-                          {/* [ADDED] Permanently removes the event and linked records */}
+                          {/* Permanently removes the event and linked records */}
                           <button
                             type="button"
                             onClick={() => handleConfirmDelete(event.id)}
@@ -190,7 +188,7 @@ function Events() {
                           >
                             Confirm delete
                           </button>
-                          {/* [ADDED] Closes confirmation without changing any data */}
+                          {/*Closes confirmation without changing any data */}
                           <button
                             type="button"
                             onClick={handleCancelDelete}
@@ -208,7 +206,7 @@ function Events() {
           )}
         </section>
 
-        {/* [CHANGED] Placed PromoGenerator in the right column on desktop */}
+        {/* Placed PromoGenerator in the right column on desktop */}
         <aside aria-label="Promotional copy generator" className="min-w-0">
           <PromoGenerator
             event={currentEvent}
