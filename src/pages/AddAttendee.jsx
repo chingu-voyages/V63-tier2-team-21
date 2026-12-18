@@ -101,8 +101,6 @@ export default function AddAttendee() {
 
       <div className="mt-6 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
-          {/* Changed prop name from onAddAttendee to onSubmitAttendee
-              so AttendeeForm can reuse the same submit prop for both adding and editing */}
           <AttendeeForm
             activeEvent={activeEvent}
             onSubmitAttendee={handleAddAttendee}

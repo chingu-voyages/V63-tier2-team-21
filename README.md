@@ -1,4 +1,3 @@
-
 <p align="center">
  <img src="./src\assets\EventFlow Flow Dots Logo.png" alt="EventFlow Logo" width="240" />
 </p>
@@ -20,38 +19,38 @@
 
 ---
 
-No account, no sign-up. The app opens straight into a guest session and everything is saved in the browser on that device.
+No account, no sign-up. Visitors start on the Home page and click **Log in as guest** (in the hero or header) to unlock the guest session and workspace; everything is saved in the browser on that device, and **Exit** ends the session and returns to Home.
 
 ## What it does
 
-| Feature | Description |
-|---|---|
-| **Set up the event** | Name, description, date, start and end time, venue, expected attendance, optional ticket price and optional registration link. A draft can be saved and picked up later. |
-| **Promote it** | Gemini drafts promotional copy from the real event details plus a short brief: target audience, purpose, tone and call to action. The draft lands in an editable box, and the app refuses to generate while event details are missing, naming which ones. |
-| **Build the guest list** | Add, edit and remove attendees, with a running checked-in count in the header. |
-| **Check people in** | One click per arrival, with a timestamp. A mistake can be undone. |
+| Feature                  | Description                                                                                                                                                                                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Set up the event**     | Name, description, date, start and end time, venue, expected attendance, optional ticket price and optional registration link. A draft can be saved and picked up later.                                                                                  |
+| **Promote it**           | Gemini drafts promotional copy from the real event details plus a short brief: target audience, purpose, tone and call to action. The draft lands in an editable box, and the app refuses to generate while event details are missing, naming which ones. |
+| **Build the guest list** | Add, edit and remove attendees, with a running checked-in count in the header.                                                                                                                                                                            |
+| **Check people in**      | One click per arrival, with a timestamp. A mistake can be undone.                                                                                                                                                                                         |
 
 The AI runs server side in a Netlify Function, so the API key never reaches the browser.
 
 ## Screens
 
-- **Home** introduces the app, starts a guest session and shows upcoming events, registered attendees and check-ins at a glance, with a search box for events by name.
+- **Home** introduces the app with a **Log in as guest** action, and once a guest session is active shows upcoming events, registered attendees and check-ins at a glance, with a search box for events by name.
 - **Events** creates, lists and deletes events, and holds the promotional copy generator.
 - **Attendees** adds, edits and removes guests and records check-ins.
-- **Results** is where event metrics and the AI analysis belong. 
+- **Results** is where event metrics and the AI analysis belong.
 
 ## Tech Stack
 
-| Layer | Choice |
-|---|---|
-| Framework | React |
-| Build tool | Vite |
-| Language | JavaScript |
-| Styling | Tailwind CSS |
-| Routing | React Router |
-| Serverless backend | Netlify Functions |
-| AI integration | Gemini API |
-| Data persistence | Browser localStorage |
+| Layer              | Choice               |
+| ------------------ | -------------------- |
+| Framework          | React                |
+| Build tool         | Vite                 |
+| Language           | JavaScript           |
+| Styling            | Tailwind CSS         |
+| Routing            | React Router         |
+| Serverless backend | Netlify Functions    |
+| AI integration     | Gemini API           |
+| Data persistence   | Browser localStorage |
 
 ## Project Setup
 
@@ -100,13 +99,13 @@ Make sure your local environment variable is configured as required by the Netli
 
 ## Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Build the application for production |
-| `npm run lint` | Check code for linting issues |
-| `npm run preview` | Preview the production build locally |
-| `npx netlify deploy --prod` | Deploy to Netlify production |
+| Command                     | Description                          |
+| --------------------------- | ------------------------------------ |
+| `npm run dev`               | Start the Vite development server    |
+| `npm run build`             | Build the application for production |
+| `npm run lint`              | Check code for linting issues        |
+| `npm run preview`           | Preview the production build locally |
+| `npx netlify deploy --prod` | Deploy to Netlify production         |
 
 ## Acknowledgement
 
