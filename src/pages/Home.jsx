@@ -3,14 +3,37 @@ import { Link } from "react-router-dom";
 import { getAttendees, getEvents } from "../utils/storage";
 import { getHomeSummary, parseEventDate } from "../utils/home";
 
-
 const primaryLink =
-  "inline-flex min-h-11 items-center justify-center rounded-md bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600";
+  "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#065E98] px-5 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
 const secondaryLink =
-  "inline-flex min-h-11 items-center justify-center rounded-md border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600";
+  "inline-flex min-h-11 items-center justify-center rounded-lg border border-[#065E98] bg-white px-5 py-2.5 text-base font-semibold text-[#0F273F] transition-colors hover:bg-[#065E98] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
 const textLink =
-  "inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600";
-const panel = "rounded-lg border border-gray-300 bg-white";
+  "inline-flex min-h-11 items-center rounded-sm text-base font-semibold text-[#065E98] decoration-[#2FA6B0] underline-offset-4 hover:text-[#0F273F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065E98]";
+const panel = "rounded-xl border border-[#86BCDE]/60 bg-white shadow-xs";
+// [ADDED] 3-step overview data in coastal-blue palette
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: "1",
+    title: "Create your event",
+    description:
+      "Set up your event details, date, and location in seconds so everything lives in one organized spot.",
+    cardClass: "border-[#86BCDE]/70 bg-[#86BCDE]/15",
+  },
+  {
+    step: "2",
+    title: "Organize your guests",
+    description:
+      "Add attendees, assign registration IDs, and keep your guest list clear and easy to manage.",
+    cardClass: "border-[#2FA6B0]/50 bg-[#2FA6B0]/15",
+  },
+  {
+    step: "3",
+    title: "Track check-ins & results",
+    description:
+      "Check guests in smoothly on the day and review attendance and event outcomes afterward.",
+    cardClass: "border-[#065E98]/30 bg-[#065E98]/10",
+  },
+];
 
 function readSavedData() {
   return { events: getEvents(), attendees: getAttendees() };
@@ -41,10 +64,85 @@ function EventDate({ date }) {
 function SummaryCard({ value, label }) {
   return (
     <div className={`${panel} flex flex-col px-6 py-5`}>
-      <dt className="mt-2 text-sm text-gray-600">{label}</dt>
-      <dd className="order-first text-3xl font-semibold tabular-nums text-gray-900">
+      <dt className="mt-2 text-base text-[#0F273F]/75">{label}</dt>
+      <dd className="order-first text-3xl font-semibold tabular-nums text-[#0F273F]">
         {value.toLocaleString()}
       </dd>
+    </div>
+  );
+}
+
+// [ADDED] Decorative coastal-blue SVG preview graphic for the hero card
+function EventFlowHeroGraphic() {
+  return (
+    <div className="flex items-center justify-center rounded-xl border border-[#86BCDE]/60 bg-[#86BCDE]/15 p-4">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 280 160"
+        className="h-36 w-full max-w-[260px]"
+        fill="none"
+      >
+        <rect x="16" y="20" width="248" height="120" rx="14" fill="#FFFFFF" />
+        <rect x="32" y="36" width="84" height="10" rx="5" fill="#0F273F" />
+        <rect x="32" y="54" width="126" height="8" rx="4" fill="#86BCDE" />
+        <rect
+          x="32"
+          y="80"
+          width="66"
+          height="44"
+          rx="8"
+          fill="#86BCDE"
+          fillOpacity="0.25"
+        />
+        <rect
+          x="107"
+          y="80"
+          width="66"
+          height="44"
+          rx="8"
+          fill="#2FA6B0"
+          fillOpacity="0.2"
+        />
+        <rect
+          x="182"
+          y="80"
+          width="66"
+          height="44"
+          rx="8"
+          fill="#065E98"
+          fillOpacity="0.15"
+        />
+        <circle cx="52" cy="96" r="5" fill="#2FA6B0" />
+        <circle cx="127" cy="96" r="5" fill="#065E98" />
+        <circle cx="202" cy="96" r="5" fill="#0F273F" />
+        <rect
+          x="42"
+          y="108"
+          width="42"
+          height="6"
+          rx="3"
+          fill="#0F273F"
+          fillOpacity="0.7"
+        />
+        <rect
+          x="117"
+          y="108"
+          width="42"
+          height="6"
+          rx="3"
+          fill="#0F273F"
+          fillOpacity="0.7"
+        />
+        <rect
+          x="192"
+          y="108"
+          width="42"
+          height="6"
+          rx="3"
+          fill="#0F273F"
+          fillOpacity="0.7"
+        />
+      </svg>
     </div>
   );
 }
@@ -74,49 +172,80 @@ export default function Home() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <section
-        aria-labelledby="home-title"
-        className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between"
-      >
-        <div className="max-w-2xl">
-          <h1
-            id="home-title"
-            className="text-3xl font-bold tracking-tight text-gray-900"
-          >
-            Home
-          </h1>
-          <p className="mt-2 text-lg font-medium text-gray-800">
-            Your events, guests, and check-ins in one place.
-          </p>
-          <p className="mt-2 max-w-xl text-base leading-7 text-gray-600">
-            Event Planner helps you create events, organize your guest list, and
-            track attendance so you can see how each event went.
-          </p>
+      <section aria-labelledby="home-title" className={`${panel} p-5 sm:p-6`}>
+        {/* [CHANGED] Two-column hero grid with graphic on the right */}
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div>
+            {/* [ADDED] Pill badge above main hero heading */}
+            <span className="inline-flex items-center rounded-full border border-[#2FA6B0] bg-[#2FA6B0]/15 px-3 py-1 text-xs font-semibold text-[#0F273F]">
+              Event &amp; Guest Check-In
+            </span>
+            <h1
+              id="home-title"
+              className="mt-3 text-2xl font-bold tracking-tight text-[#0F273F] sm:text-3xl"
+            >
+              Your events, guests, and check-ins in one place.
+            </h1>
+            <p className="mt-2 max-w-xl text-base leading-7 text-[#0F273F]/80">
+              EventFlow helps you create events, organize your guest list, and
+              track attendance so you can see how each event went.
+            </p>
+            {/* [CHANGED] Grouped Create event and Continue as guest actions in hero */}
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link
+                to="/events/new"
+                className={`${primaryLink} w-full sm:w-auto`}
+              >
+                Create event
+              </Link>
+              <Link
+                to="/events"
+                className={`${secondaryLink} w-full sm:w-auto`}
+              >
+                Browse events
+              </Link>
+            </div>
+          </div>
+
+          {/* [ADDED] Right-side hero visual */}
+          <EventFlowHeroGraphic />
         </div>
-        <Link to="/events/new" className={`${secondaryLink} shrink-0`}>
-          Create event
-        </Link>
       </section>
 
-      <section
-        aria-labelledby="get-started-title"
-        className="mt-6 flex flex-col gap-4 rounded-lg border border-blue-200 bg-blue-50 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
-      >
-        <div>
+      {/* [ADDED] 3-step How EventFlow works section (replaces separate get-started banner) */}
+      <section aria-labelledby="how-it-works-title" className="mt-6">
+        <div className="text-center">
           <h2
-            id="get-started-title"
-            className="text-lg font-semibold text-gray-900"
+            id="how-it-works-title"
+            className="text-2xl font-bold text-[#0F273F] sm:text-3xl"
           >
-            Make your next event easier to manage
+            How EventFlow works
           </h2>
-          <p className="mt-1 text-base leading-6 text-gray-700">
-            Start with an event, add your guests, and keep everything organized.
-            No account needed.
+          <p className="mt-1.5 text-base text-[#0F273F]/75 sm:text-lg">
+            Three simple steps to go from planning to smooth check-ins.
           </p>
         </div>
-        <Link to="/events" className={`${primaryLink} shrink-0`}>
-          Continue as guest
-        </Link>
+
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {HOW_IT_WORKS_STEPS.map((item) => (
+            <div
+              key={item.step}
+              className={`rounded-xl border p-5 shadow-2xs ${item.cardClass}`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-base font-semibold text-[#0F273F]">
+                  {item.title}
+                </h3>
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F273F] text-xs font-bold text-white">
+                  {item.step}
+                </span>
+              </div>
+              <p className="mt-2.5 text-base leading-6 text-[#0F273F]/80">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -133,7 +262,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <h2
               id="upcoming-title"
-              className="text-xl font-semibold text-gray-900"
+              className="text-xl font-semibold text-[#0F273F]"
             >
               Upcoming events
             </h2>
@@ -158,11 +287,11 @@ export default function Home() {
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search events by name"
               aria-controls="home-event-list"
-              className="min-h-11 w-full rounded-md border border-gray-400 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600 sm:max-w-sm"
+              className="min-h-11 w-full rounded-md border border-[#86BCDE] bg-white px-3 py-2 text-base text-[#0F273F] placeholder:text-[#0F273F]/50 focus:border-[#065E98] focus:ring-2 focus:ring-[#2FA6B0] focus:outline-none sm:max-w-sm"
             />
           </form>
 
-          <p role="status" className="mt-3 text-sm text-gray-600">
+          <p role="status" className="mt-3 text-base text-[#0F273F]/75">
             {query
               ? `${matchingEvents.length} matching ${
                   matchingEvents.length === 1 ? "event" : "events"
@@ -176,29 +305,31 @@ export default function Home() {
 
           <div id="home-event-list">
             {visibleEvents.length > 0 ? (
-              <ul className="mt-1 divide-y divide-gray-200">
+              <ul className="mt-2 divide-y divide-[#86BCDE]/40">
                 {visibleEvents.map((event) => (
                   <li
                     key={event.id}
-                    className="flex min-w-0 flex-col gap-1 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+                    // [CHANGED] Added rounded padding and subtle hover highlight to each event row
+                    className="flex min-w-0 flex-col gap-1 rounded-lg px-3 py-4 transition-colors hover:bg-[#86BCDE]/15 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
                   >
                     <div className="min-w-0">
-                      <h3 className="break-words text-base font-semibold text-gray-900">
+                      <h3 className="break-words text-base font-semibold text-[#0F273F]">
                         {eventName(event)}
                       </h3>
-                      <p className="mt-1 text-sm leading-6 text-gray-600">
+                      <p className="mt-1 text-base leading-6 text-[#0F273F]/75">
                         <EventDate date={event.date} />
                       </p>
                       {typeof event.location === "string" &&
                         event.location.trim() && (
-                          <p className="mt-1 break-words text-sm text-gray-600">
+                          <p className="mt-1 break-words text-base text-[#0F273F]/75">
                             {event.location}
                           </p>
                         )}
                     </div>
                     <Link
                       to={eventLink(event)}
-                      className={`${textLink} shrink-0 self-start sm:-mt-2`}
+                      // [CHANGED] Adjusted vertical alignment offset for padded row
+                      className={`${textLink} shrink-0 self-start sm:-mt-1`}
                       aria-label={`View event: ${eventName(event)}`}
                     >
                       View event
@@ -208,10 +339,10 @@ export default function Home() {
               </ul>
             ) : (
               <div className="py-10 text-center">
-                <h3 className="text-lg font-semibold text-gray-900">
+                <h3 className="text-lg font-semibold text-[#0F273F]">
                   {query ? "No matching events" : "Your next event starts here"}
                 </h3>
-                <p className="mx-auto mt-2 max-w-sm text-base leading-7 text-gray-600">
+                <p className="mx-auto mt-2 max-w-sm text-base leading-7 text-[#0F273F]/75">
                   {query
                     ? "Try another event name or clear your search to see upcoming events."
                     : "There are no upcoming events yet. Create an event to start organizing your guests and plans."}
@@ -225,7 +356,7 @@ export default function Home() {
                     Clear search
                   </button>
                 ) : (
-                  <Link to="/events" className={`${primaryLink} mt-5`}>
+                  <Link to="/events/new" className={`${primaryLink} mt-5`}>
                     Create your first event
                   </Link>
                 )}
@@ -244,11 +375,11 @@ export default function Home() {
           >
             <h2
               id="quick-actions-title"
-              className="text-xl font-semibold text-gray-900"
+              className="text-xl font-semibold text-[#0F273F]"
             >
               Quick actions
             </h2>
-            <ul className="mt-3 divide-y divide-gray-100">
+            <ul className="mt-3 divide-y divide-[#86BCDE]/30">
               <li>
                 <Link to="/attendees" className={textLink}>
                   Manage attendees
@@ -273,19 +404,19 @@ export default function Home() {
           >
             <h2
               id="next-event-title"
-              className="text-base font-semibold text-gray-900"
+              className="text-base font-semibold text-[#0F273F]"
             >
               Next event
             </h2>
             {nextEvent ? (
               <>
-                <h3 className="mt-3 break-words text-lg font-semibold text-gray-900">
+                <h3 className="mt-3 break-words text-lg font-semibold text-[#0F273F]">
                   {eventName(nextEvent)}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600">
+                <p className="mt-2 text-base leading-6 text-[#0F273F]/75">
                   <EventDate date={nextEvent.date} />
                 </p>
-                <p className="mt-3 text-base leading-6 text-gray-600">
+                <p className="mt-3 text-base leading-6 text-[#0F273F]/80">
                   Review your event and get your guest list ready for the day.
                 </p>
                 <Link to={eventLink(nextEvent)} className={`${textLink} mt-2`}>
@@ -294,7 +425,7 @@ export default function Home() {
               </>
             ) : (
               <>
-                <p className="mt-3 text-base leading-7 text-gray-600">
+                <p className="mt-3 text-base leading-7 text-[#0F273F]/75">
                   Your next upcoming event will appear here, so you can keep the
                   date in sight.
                 </p>
@@ -305,7 +436,7 @@ export default function Home() {
             )}
           </section>
 
-          <p className="px-1 text-sm leading-6 text-gray-500">
+          <p className="px-1 text-base leading-6 text-[#0F273F]/70">
             Your events and guest details are saved in this browser on this
             device.
           </p>

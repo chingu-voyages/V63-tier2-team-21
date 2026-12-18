@@ -1,45 +1,48 @@
-const EVENTS_KEY = 'events';
+const EVENTS_KEY = "events";
+const EVENT_DRAFTS_KEY = "event_drafts";
 const ATTENDEES_KEY = "attendees";
 const GUEST_KEY = "guestUser";
 //FUNCTION TO RETREIVE DATA FROM LOCAL STORAGE
 const getData = (key) => {
-    try{
-        const storedData = localStorage.getItem(key);
-        if(!storedData){
-            return[];
-        }
-        const parsedData = JSON.parse(storedData);
-
-        return Array.isArray(parsedData) ? parsedData : [];
-    } catch(error) {
-        console.error(`Error retrieving ${key}:`, error);
-        return[];
+  try {
+    const storedData = localStorage.getItem(key);
+    if (!storedData) {
+      return [];
     }
+    const parsedData = JSON.parse(storedData);
 
-    };
+    return Array.isArray(parsedData) ? parsedData : [];
+  } catch (error) {
+    console.error(`Error retrieving ${key}:`, error);
+    return [];
+  }
+};
 
-    //Function to save data to local storage
-    const saveData  = (key, data) => {
-        try{
-            localStorage.setItem(key, JSON.stringify(data));
-            return true;
-        } catch(error) {
-            console.error(`Error Saving ${key}:`, error);
-            return false;
-        }
-        };
+//Function to save data to local storage
+const saveData = (key, data) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    console.error(`Error Saving ${key}:`, error);
+    return false;
+  }
+};
 
-    //Event functions
-    export const getEvents = () => getData(EVENTS_KEY);
-    export const saveEvents = (events) => saveData(EVENTS_KEY, events);
+//Event functions
+export const getEvents = () => getData(EVENTS_KEY);
+export const saveEvents = (events) => saveData(EVENTS_KEY, events);
 
-    //Attendee functions
-    export const getAttendees = () => getData(ATTENDEES_KEY);
-    export const saveAttendees = (attendees) => saveData(ATTENDEES_KEY, attendees);
+//Attendee functions
+export const getAttendees = () => getData(ATTENDEES_KEY);
+export const saveAttendees = (attendees) => saveData(ATTENDEES_KEY, attendees);
 
-    
+//Event draft helpers so CreateEvent can read and write drafts safely
+// without mixing incomplete drafts into published events
+export const getEventDrafts = () => getData(EVENT_DRAFTS_KEY);
+export const saveEventDrafts = (drafts) => saveData(EVENT_DRAFTS_KEY, drafts);
 
-   // Saves the guest user in the browser when they click the button
+// Saves the guest user in the browser when they click the button
 export function loginAsGuest() {
   const guest = {
     name: "Guest Organizer",
@@ -88,11 +91,7 @@ export function logoutGuest() {
   } catch (error) {
     console.error(`Error removing ${GUEST_KEY}:`, error);
   }
-
 }
-
-
-
 
 // Update one attendee while keeping their id and eventId
 export const updateAttendee = (attendeeId, eventId, updatedFields) => {

@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  getEvents,
-  saveEvents,
-  //getEventDrafts,
-  //saveEventDrafts,
-} from "../utils/storage";
+import { getEvents, saveEvents, saveEventDrafts } from "../utils/storage";
 
 export default function CreateEvent() {
   const navigate = useNavigate();
@@ -141,19 +136,32 @@ export default function CreateEvent() {
     setMessage("Draft discarded.");
   }
 
+  const inputClass =
+    "mt-1 min-h-11 w-full rounded-lg border border-[#86BCDE] bg-white px-3 py-2 text-base text-[#0F273F] placeholder:text-[#0F273F]/45 focus:border-[#065E98] focus:ring-2 focus:ring-[#2FA6B0] focus:outline-none";
+  const labelClass = "block text-base font-medium text-[#0F273F]";
+  const errorClass = "mt-1 text-sm font-medium text-red-600";
+
   return (
-    <div className="w-full max-w-3xl my-6 ml-6 sm:ml-16 lg:ml-24 pr-4 sm:pr-6">
-      <Link to="/events" className="text-sm underline">
+    <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
+      <Link
+        to="/events"
+        className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#065E98] px-4 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
+      >
         ← Back to Events
       </Link>
 
-      <h1 className="text-2xl font-bold mt-2">Create event</h1>
-      <p className="text-sm text-gray-600 mb-4">
+      <h1 className="mt-2 text-2xl font-bold text-[#0F273F] sm:text-3xl">
+        Create event
+      </h1>
+      <p className="mt-1 mb-5 text-base text-[#0F273F]/80">
         Add the details guests need to register and attend.
       </p>
 
       {message && (
-        <p className="mb-4 p-2 bg-green-100 text-green-800 rounded text-sm">
+        <p
+          role="status"
+          className="mb-4 rounded-lg border border-[#2FA6B0] bg-[#2FA6B0]/15 px-3.5 py-2.5 text-base font-medium text-[#0F273F]"
+        >
           {message}
         </p>
       )}
@@ -161,16 +169,21 @@ export default function CreateEvent() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="bg-white p-6 sm:p-8 rounded border space-y-5"
+        className="space-y-5 rounded-xl border border-[#86BCDE]/60 bg-white p-5 shadow-xs sm:p-8"
       >
-        <div className="flex justify-between items-center">
-          <h2 className="font-semibold">Event details</h2>
-          <span className="text-xs text-gray-500">* Required fields</span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-semibold text-[#0F273F]">
+            Event details
+          </h2>
+          <span className="text-xs text-[#0F273F]/65">* Required fields</span>
         </div>
 
         <div>
-          <label className="block text-sm font-medium">Event name *</label>
+          <label htmlFor="eventName" className={labelClass}>
+            Event name *
+          </label>
           <input
+            id="eventName"
             type="text"
             placeholder="Enter event name"
             value={name}
@@ -178,28 +191,32 @@ export default function CreateEvent() {
               setName(e.target.value);
               clearError("name");
             }}
-            className="w-full border rounded p-2 mt-1"
+            className={inputClass}
           />
-          {errors.name && (
-            <p className="text-red-600 text-xs mt-1">{errors.name}</p>
-          )}
+          {errors.name && <p className={errorClass}>{errors.name}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium">Description</label>
+          <label htmlFor="eventDescription" className={labelClass}>
+            Description
+          </label>
           <textarea
+            id="eventDescription"
             rows={3}
             placeholder="Describe your event, agenda, and what guests can expect."
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full border rounded p-2 mt-1"
+            className={`${inputClass} min-h-24`}
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
           <div>
-            <label className="block text-sm font-medium">Event date *</label>
+            <label htmlFor="eventDate" className={labelClass}>
+              Event date *
+            </label>
             <input
+              id="eventDate"
               type="date"
               value={date}
               onChange={(e) => {
@@ -207,16 +224,17 @@ export default function CreateEvent() {
                 clearError("date");
                 clearError("endTime");
               }}
-              className="w-full border rounded p-2 mt-1"
+              className={inputClass}
             />
-            {errors.date && (
-              <p className="text-red-600 text-xs mt-1">{errors.date}</p>
-            )}
+            {errors.date && <p className={errorClass}>{errors.date}</p>}
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Start time *</label>
+            <label htmlFor="eventStartTime" className={labelClass}>
+              Start time *
+            </label>
             <input
+              id="eventStartTime"
               type="time"
               value={startTime}
               onChange={(e) => {
@@ -224,34 +242,38 @@ export default function CreateEvent() {
                 clearError("startTime");
                 clearError("endTime");
               }}
-              className="w-full border rounded p-2 mt-1"
+              className={inputClass}
             />
             {errors.startTime && (
-              <p className="text-red-600 text-xs mt-1">{errors.startTime}</p>
+              <p className={errorClass}>{errors.startTime}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium">End time *</label>
+            <label htmlFor="eventEndTime" className={labelClass}>
+              End time *
+            </label>
             <input
+              id="eventEndTime"
               type="time"
               value={endTime}
               onChange={(e) => {
                 setEndTime(e.target.value);
                 clearError("endTime");
               }}
-              className="w-full border rounded p-2 mt-1"
+              className={inputClass}
             />
-            {errors.endTime && (
-              <p className="text-red-600 text-xs mt-1">{errors.endTime}</p>
-            )}
+            {errors.endTime && <p className={errorClass}>{errors.endTime}</p>}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium">Venue *</label>
+            <label htmlFor="eventVenue" className={labelClass}>
+              Venue *
+            </label>
             <input
+              id="eventVenue"
               type="text"
               placeholder="Enter venue name or address"
               value={venue}
@@ -259,18 +281,17 @@ export default function CreateEvent() {
                 setVenue(e.target.value);
                 clearError("venue");
               }}
-              className="w-full border rounded p-2 mt-1"
+              className={inputClass}
             />
-            {errors.venue && (
-              <p className="text-red-600 text-xs mt-1">{errors.venue}</p>
-            )}
+            {errors.venue && <p className={errorClass}>{errors.venue}</p>}
           </div>
 
           <div>
-            <label className="block text-sm font-medium">
+            <label htmlFor="expectedAttendance" className={labelClass}>
               Expected Attendance
             </label>
             <input
+              id="expectedAttendance"
               type="number"
               placeholder="e.g. 150"
               value={expectedAttendance}
@@ -278,23 +299,21 @@ export default function CreateEvent() {
                 setExpectedAttendance(e.target.value);
                 clearError("expectedAttendance");
               }}
-              className="w-full border rounded p-2 mt-1"
+              className={inputClass}
             />
             {errors.expectedAttendance && (
-              <p className="text-red-600 text-xs mt-1">
-                {errors.expectedAttendance}
-              </p>
+              <p className={errorClass}>{errors.expectedAttendance}</p>
             )}
           </div>
         </div>
 
-        <p className="text-xs text-gray-500">
+        <p className="text-sm text-[#0F273F]/65">
           All times use the venue&apos;s local time zone.
         </p>
         {/* Ticket Price and Registration Link */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <div>
-            <label htmlFor="ticketPrice" className="block text-sm font-medium">
+            <label htmlFor="ticketPrice" className={labelClass}>
               Ticket Price (Optional)
             </label>
             <input
@@ -308,18 +327,15 @@ export default function CreateEvent() {
                 setTicketPrice(e.target.value);
                 clearError("ticketPrice");
               }}
-              className="w-full border rounded p-2 mt-1"
+              className={inputClass}
             />
             {errors.ticketPrice && (
-              <p className="text-red-600 text-xs mt-1">{errors.ticketPrice}</p>
+              <p className={errorClass}>{errors.ticketPrice}</p>
             )}
           </div>
 
           <div>
-            <label
-              htmlFor="registrationLink"
-              className="block text-sm font-medium"
-            >
+            <label htmlFor="registrationLink" className={labelClass}>
               Registration Link (Optional)
             </label>
             <input
@@ -331,40 +347,38 @@ export default function CreateEvent() {
                 setRegistrationLink(e.target.value);
                 clearError("registrationLink");
               }}
-              className="w-full border rounded p-2 mt-1"
+              className={inputClass}
             />
             {errors.registrationLink && (
-              <p className="text-red-600 text-xs mt-1">
-                {errors.registrationLink}
-              </p>
+              <p className={errorClass}>{errors.registrationLink}</p>
             )}
           </div>
         </div>
-        <div className="flex gap-3 pt-2">
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
           <button
             type="submit"
-            className="bg-black text-white px-4 py-2 rounded text-sm"
+            className="min-h-11 w-full cursor-pointer rounded-lg bg-[#065E98] px-4 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#2FA6B0] sm:w-auto"
           >
             Create event
           </button>
           <button
             type="button"
             onClick={handleSaveDraft}
-            className="bg-gray-800 text-white px-4 py-2 rounded text-sm"
+            className="min-h-11 w-full cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-4 py-2.5 text-base font-semibold text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15 sm:w-auto"
           >
             Save draft
           </button>
           <button
             type="button"
             onClick={handleDiscardDraft}
-            className="border border-red-600 text-red-600 px-4 py-2 rounded text-sm hover:bg-red-50"
+            className="min-h-11 w-full cursor-pointer rounded-lg border border-[#86BCDE] bg-white px-4 py-2.5 text-base font-semibold text-[#0F273F] transition-colors hover:bg-[#86BCDE]/15 sm:w-auto"
           >
-            Discard Draft
+            Discard draft
           </button>
           <button
             type="button"
             onClick={() => navigate("/events")}
-            className="text-sm underline px-2"
+            className="min-h-11 w-full cursor-pointer px-3 py-2 text-base font-medium text-[#065E98] underline-offset-4 hover:text-[#0F273F] hover:underline sm:w-auto"
           >
             Cancel
           </button>
