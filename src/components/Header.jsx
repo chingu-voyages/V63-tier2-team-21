@@ -1,30 +1,21 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { loginAsGuest, getGuest, logoutGuest } from "../utils/storage";
+import { Link, NavLink } from "react-router-dom";
 import eventFlowLogo from "../assets/EventFlow Flow Dots Logo.png";
 
-export default function Header({ appName = "EventFlow" }) {
+// accept isGuest, onEnterAsGuest, and onExitGuest from App.jsx
+export default function Header({
+  appName = "EventFlow",
+  isGuest = false,
+  onEnterAsGuest,
+  onExitGuest,
+}) {
   // Initialize guest state from localStorage so the session persists on refresh
-  const [guest, setGuest] = useState(() => getGuest());
-  const navigate = useNavigate();
   const linkClass = ({ isActive }) =>
     `text-base font-medium transition-colors sm:text-base ${
       isActive
         ? "font-bold text-[#065E98] underline decoration-[#2FA6B0] decoration-2 underline-offset-4"
         : "text-[#0F273F]/80 hover:text-[#065E98]"
     }`;
-  // Save guest session to storage and redirect to the events page
-  const handleGuestLogin = () => {
-    const newGuest = loginAsGuest();
-    setGuest(newGuest);
-    navigate("/events");
-  };
-  // Clear guest session from storage and return to the home page
-  const handleLogout = () => {
-    logoutGuest();
-    setGuest(null);
-    navigate("/");
-  };
+
   return (
     <header className="w-full border-b border-[#86BCDE]/60 bg-white shadow-xs">
       <a
@@ -52,24 +43,31 @@ export default function Header({ appName = "EventFlow" }) {
           <NavLink to="/" end className={linkClass}>
             Home
           </NavLink>
-          <NavLink to="/results" className={linkClass}>
-            Results
-          </NavLink>
-          <NavLink to="/events" className={linkClass}>
-            Events
-          </NavLink>
-          <NavLink to="/attendees" className={linkClass}>
-            Attendees
-          </NavLink>
-          {/* Toggle between guest status/exit and the Continue as Guest button */}
-          {guest ? (
+
+          {/* only show app links when isGuest is true */}
+          {isGuest && (
+            <>
+              <NavLink to="/results" className={linkClass}>
+                Results
+              </NavLink>
+              <NavLink to="/events" className={linkClass}>
+                Events
+              </NavLink>
+              <NavLink to="/attendees" className={linkClass}>
+                Attendees
+              </NavLink>
+            </>
+          )}
+
+          {/* use isGuest and handlers from App.jsx */}
+          {isGuest ? (
             <div className="flex items-center gap-3">
               <span className="rounded-full border border-[#2FA6B0] bg-[#2FA6B0]/15 px-3 py-1 text-sm font-semibold text-[#0F273F]">
                 Guest
               </span>
               <button
                 type="button"
-                onClick={handleLogout}
+                onClick={onExitGuest}
                 className="cursor-pointer text-base font-medium text-[#0F273F]/75 transition-colors hover:text-red-600"
               >
                 Exit
@@ -78,10 +76,10 @@ export default function Header({ appName = "EventFlow" }) {
           ) : (
             <button
               type="button"
-              onClick={handleGuestLogin}
+              onClick={onEnterAsGuest}
               className="cursor-pointer rounded-lg bg-[#065E98] px-3.5 py-1.5 text-base font-medium text-white transition-colors hover:bg-[#2FA6B0]"
             >
-              Continue as guest
+              Login as a guest
             </button>
           )}
         </nav>
